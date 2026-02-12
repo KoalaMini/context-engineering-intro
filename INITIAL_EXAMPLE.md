@@ -1,26 +1,26 @@
-## FEATURE:
+## 功能特性：
 
-- Pydantic AI agent that has another Pydantic AI agent as a tool.
-- Research Agent for the primary agent and then an email draft Agent for the subagent.
-- CLI to interact with the agent.
-- Gmail for the email draft agent, Brave API for the research agent.
+- Pydantic AI Agent，其中包含另一个 Pydantic AI Agent 作为工具
+- 主代理的研究 Agent 以及子代理的邮件草稿 Agent
+- 与 Agent 交互的 CLI
+- 邮件草稿 Agent 使用 Gmail，研究 Agent 使用 Brave API
 
-## EXAMPLES:
+## 示例：
 
-In the `examples/` folder, there is a README for you to read to understand what the example is all about and also how to structure your own README when you create documentation for the above feature.
+在 `examples/` 文件夹中，有一个 README 供你阅读，了解示例的全部内容以及如何为上述功能创建文档时构建你自己的 README。
 
-- `examples/cli.py` - use this as a template to create the CLI
-- `examples/agent/` - read through all of the files here to understand best practices for creating Pydantic AI agents that support different providers and LLMs, handling agent dependencies, and adding tools to the agent.
+- `examples/cli.py` - 使用此作为模板来创建 CLI
+- `examples/agent/` - 通读此处所有文件，了解创建支持不同供应商和 LLM 的 Pydantic AI Agent、处理 Agent 依赖关系以及向 Agent 添加工具的最佳实践
 
-Don't copy any of these examples directly, it is for a different project entirely. But use this as inspiration and for best practices.
+不要直接复制任何这些示例，它们完全是针对不同项目的。但可以用它们作为灵感和最佳实践参考。
 
-## DOCUMENTATION:
+## 文档：
 
-Pydantic AI documentation: https://ai.pydantic.dev/
+Pydantic AI 文档：https://ai.pydantic.dev/
 
-## OTHER CONSIDERATIONS:
+## 其他注意事项：
 
-- Include a .env.example, README with instructions for setup including how to configure Gmail and Brave.
-- Include the project structure in the README.
-- Virtual environment has already been set up with the necessary dependencies.
-- Use python_dotenv and load_env() for environment variables
+- 包含一个 .env.example、README，包含设置说明，包括如何配置 Gmail 和 Brave
+- 在 README 中包含项目结构
+- 虚拟环境已经设置好了必要的依赖项
+- 使用 python_dotenv 和 load_env() 处理环境变量

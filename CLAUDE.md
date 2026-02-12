@@ -1,59 +1,58 @@
-### 🔄 Project Awareness & Context
-- **Always read `PLANNING.md`** at the start of a new conversation to understand the project's architecture, goals, style, and constraints.
-- **Check `TASK.md`** before starting a new task. If the task isn’t listed, add it with a brief description and today's date.
-- **Use consistent naming conventions, file structure, and architecture patterns** as described in `PLANNING.md`.
-- **Use venv_linux** (the virtual environment) whenever executing Python commands, including for unit tests.
+### 🔄 项目感知与上下文
+- **始终在新会话开始时阅读 `PLANNING.md`**，以了解项目的架构、目标、风格和约束。
+- **开始新任务前检查 `TASK.md`**。如果任务未列出，请添加简要说明和今天的日期。
+- **使用一致的命名约定、文件结构和架构模式**，如 `PLANNING.md` 中所述。
+- **执行 Python 命令时使用 venv_linux**（虚拟环境），包括单元测试。
 
-### 🧱 Code Structure & Modularity
-- **Never create a file longer than 500 lines of code.** If a file approaches this limit, refactor by splitting it into modules or helper files.
-- **Organize code into clearly separated modules**, grouped by feature or responsibility.
-  For agents this looks like:
-    - `agent.py` - Main agent definition and execution logic 
-    - `tools.py` - Tool functions used by the agent 
-    - `prompts.py` - System prompts
-- **Use clear, consistent imports** (prefer relative imports within packages).
-- **Use clear, consistent imports** (prefer relative imports within packages).
-- **Use python_dotenv and load_env()** for environment variables.
+### 🧱 代码结构与模块化
+- **永远不要创建超过 500 行代码的文件**。如果文件接近此限制，通过拆分为模块或辅助文件进行重构。
+- **将代码组织为清晰的分离模块**，按功能或职责分组。
+  对于 agent，结构如下：
+    - `agent.py` - 主要 agent 定义和执行逻辑
+    - `tools.py` - agent 使用的工具函数
+    - `prompts.py` - 系统提示词
+- **使用清晰一致的导入**（在包内优先使用相对导入）。
+- **使用 python_dotenv 和 load_env()** 处理环境变量。
 
-### 🧪 Testing & Reliability
-- **Always create Pytest unit tests for new features** (functions, classes, routes, etc).
-- **After updating any logic**, check whether existing unit tests need to be updated. If so, do it.
-- **Tests should live in a `/tests` folder** mirroring the main app structure.
-  - Include at least:
-    - 1 test for expected use
-    - 1 edge case
-    - 1 failure case
+### 🧪 测试与可靠性
+- **始终为新功能创建 Pytest 单元测试**（函数、类、路由等）。
+- **更新任何逻辑后**，检查现有单元测试是否需要更新。如果是，请执行。
+- **测试应位于 `/tests` 文件夹中**，镜像主应用结构。
+  - 至少包括：
+    - 1 个预期用例测试
+    - 1 个边界情况测试
+    - 1 个失败情况测试
 
-### ✅ Task Completion
-- **Mark completed tasks in `TASK.md`** immediately after finishing them.
-- Add new sub-tasks or TODOs discovered during development to `TASK.md` under a “Discovered During Work” section.
+### ✅ 任务完成
+- **完成任务后立即在 `TASK.md` 中标记已完成任务**。
+- 将开发中发现的新子任务或 TODO 添加到 `TASK.md` 的"工作中发现"部分。
 
-### 📎 Style & Conventions
-- **Use Python** as the primary language.
-- **Follow PEP8**, use type hints, and format with `black`.
-- **Use `pydantic` for data validation**.
-- Use `FastAPI` for APIs and `SQLAlchemy` or `SQLModel` for ORM if applicable.
-- Write **docstrings for every function** using the Google style:
+### 📎 风格与约定
+- **使用 Python** 作为主要语言。
+- **遵循 PEP8**，使用类型提示，并用 `black` 格式化。
+- **使用 `pydantic` 进行数据验证**。
+- 如适用，使用 `FastAPI` 构建 API，使用 `SQLAlchemy` 或 `SQLModel` 作为 ORM。
+- **为每个函数编写 docstrings**，使用 Google 风格：
   ```python
   def example():
       """
-      Brief summary.
+      简要说明。
 
       Args:
-          param1 (type): Description.
+          param1 (type): 说明。
 
       Returns:
-          type: Description.
+          type: 说明。
       """
   ```
 
-### 📚 Documentation & Explainability
-- **Update `README.md`** when new features are added, dependencies change, or setup steps are modified.
-- **Comment non-obvious code** and ensure everything is understandable to a mid-level developer.
-- When writing complex logic, **add an inline `# Reason:` comment** explaining the why, not just the what.
+### 📚 文档与可解释性
+- **添加新功能、更改依赖或修改设置步骤时更新 `README.md`**。
+- **注释非显而易见的代码**，并确保中级开发人员能够理解所有内容。
+- 编写复杂逻辑时，**添加内联 `# Reason:` 注释**，解释为什么，而不仅仅是做什么。
 
-### 🧠 AI Behavior Rules
-- **Never assume missing context. Ask questions if uncertain.**
-- **Never hallucinate libraries or functions** – only use known, verified Python packages.
-- **Always confirm file paths and module names** exist before referencing them in code or tests.
-- **Never delete or overwrite existing code** unless explicitly instructed to or if part of a task from `TASK.md`.
+### 🧠 AI 行为规则
+- **永远不要假设有缺失的上下文。如果不确定，请提问。**
+- **永远不要虚构库或函数** —— 只使用已知、已验证的 Python 包。
+- **在代码或测试中引用文件路径和模块名称之前，始终确认它们存在。**
+- **永远不要删除或覆盖现有代码**，除非明确指示或属于 `TASK.md` 中的任务。

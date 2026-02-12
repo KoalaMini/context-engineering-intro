@@ -1,102 +1,102 @@
-# Ultimate Validation Command
+# 终极验证命令
 
-**One command to analyze your codebase and generate a comprehensive validation workflow.**
+**一个命令来分析你的代码库并生成全面的验证工作流。**
 
-## Quick Start
+## 快速开始
 
-### 1. Generate Your Validation Command
+### 1. 生成你的验证命令
 ```bash
 /ultimate_validate_command
 ```
 
-This analyzes your codebase and creates `.claude/commands/validate.md` tailored to your project.
+这会分析你的代码库并根据你的项目创建定制的 `.claude/commands/validate.md`。
 
-### 2. Run Complete Validation
+### 2. 运行完整验证
 ```bash
 /validate
 ```
 
-This runs all validation: linting, type checking, style checking, unit tests, and comprehensive end-to-end testing.
+这会运行所有验证：linting、类型检查、风格检查、单元测试和全面的端到端测试。
 
-## What It Does
+## 它做什么
 
-### Analyzes Your Codebase
-- Detects what validation tools you already have (ESLint, ruff, mypy, prettier, etc.)
-- Finds your test setup (pytest, jest, Playwright, etc.)
-- Understands your application architecture (routes, endpoints, database schema)
-- Examines existing test patterns and CI/CD configs
+### 分析你的代码库
+- 检测你已有的验证工具（ESLint、ruff、mypy、prettier 等）
+- 找到你的测试设置（pytest、jest、Playwright 等）
+- 理解你的应用架构（路由、端点、数据库模式）
+- 检查现有测试模式和 CI/CD 配置
 
-### Generates validate.md
-Creates a validation command with phases:
+### 生成 validate.md
+创建带有阶段的验证命令：
 
-1. **Linting** - Using your configured linter
-2. **Type Checking** - Using your configured type checker
-3. **Style Checking** - Using your configured formatter
-4. **Unit Testing** - Running your existing unit tests
-5. **End-to-End Testing** - THIS IS THE KEY PART
+1. **Linting** - 使用你配置的 linter
+2. **类型检查** - 使用你配置的类型检查器
+3. **风格检查** - 使用你配置的格式化器
+4. **单元测试** - 运行你现有的单元测试
+5. **端到端测试** - 这是关键部分
 
-## The E2E Testing Magic
+## E2E 测试的魔力
 
-The generated E2E tests are designed to be SO comprehensive that you don't need to manually test.
+生成的 E2E 测试设计得非常全面，以至于你不需要手动测试。
 
-### For Frontend Apps
-Uses Playwright to:
-- Test every user flow (registration, login, CRUD operations)
-- Interact with forms, buttons, navigation
-- Verify data persistence and UI updates
-- Test error states and validation
-- Cover all routes and features
+### 对于前端应用
+使用 Playwright 来：
+- 测试每个用户流程（注册、登录、CRUD 操作）
+- 与表单、按钮、导航交互
+- 验证数据持久化和 UI 更新
+- 测试错误状态和验证
+- 覆盖所有路由和功能
 
-### For Backend Apps
-Uses Docker and custom scripts to:
-- Spin up full stack in containers
-- Test all API endpoints with real requests
-- Interact directly with database to verify data
-- Test complete workflows (auth → data operations → verification)
-- Create test utilities or API endpoints if needed
+### 对于后端应用
+使用 Docker 和自定义脚本来：
+- 在容器中启动完整堆栈
+- 使用真实请求测试所有 API 端点
+- 直接与数据库交互以验证数据
+- 测试完整的工作流程（auth → 数据操作 → 验证）
+- 根据需要创建测试工具或 API 端点
 
-### For Full-Stack Apps
-- Tests complete flows from UI through API to database
-- Verifies data consistency across all layers
-- Simulates real user behavior end-to-end
+### 对于全栈应用
+- 测试从 UI 到 API 到数据库的完整流程
+- 验证所有层之间的数据一致性
+- 模拟真实用户行为的端到端交互
 
-## Key Philosophy
+## 核心理念
 
-**If `/validate` passes, your app works.**
+**如果 `/validate` 通过，你的应用就可以正常工作。**
 
-The E2E testing is creative and thorough enough that manual testing becomes unnecessary. It tests the application exactly how a real user would interact with it.
+E2E 测试足够创新和彻底，以至于手动测试变得不必要。它完全按照真实用户与应用交互的方式测试应用。
 
-## Example
+## 示例
 
-For a React + FastAPI app, the generated command might:
+对于 React + FastAPI 应用，生成的命令可能会：
 
-1. Run ESLint, TypeScript check, Prettier
-2. Run pytest and Jest
-3. **E2E:**
-   - Use Playwright to test user registration → login → creating items → editing → deleting
-   - Spin up Docker containers for backend
-   - Use curl to test all API endpoints
-   - Query database directly to verify data integrity
-   - Test error handling, permissions, validation
+1. 运行 ESLint、TypeScript 检查、Prettier
+2. 运行 pytest 和 Jest
+3. **E2E：**
+   - 使用 Playwright 测试用户注册 → 登录 → 创建项目 → 编辑 → 删除
+   - 使用 Docker 容器启动后端
+   - 使用 curl 测试所有 API 端点
+   - 直接查询数据库以验证数据完整性
+   - 测试错误处理、权限、验证
 
-**Result:** Complete confidence that everything works.
+**结果**：完全确信一切正常工作。
 
-## How It's Different
+## 它有何不同
 
-Traditional testing:
-- ❌ Unit tests in isolation
-- ❌ Manual E2E testing
-- ❌ Gaps in coverage
-- ❌ Time-consuming
+传统测试：
+- ❌ 孤立的单元测试
+- ❌ 手动 E2E 测试
+- ❌ 覆盖率差距
+- ❌ 耗时
 
-This approach:
-- ✅ Automated everything
-- ✅ Tests like a real user
-- ✅ Comprehensive E2E coverage
-- ✅ One command to validate all
+这种方法：
+- ✅ 自动化一切
+- ✅ 像真实用户一样测试
+- ✅ 全面的 E2E 覆盖
+- ✅ 一个命令验证所有
 
-## Get Started
+## 开始使用
 
-Run `/ultimate_validate_command` to generate your validation workflow, then use `/validate` whenever you need complete confidence in your code.
+运行 `/ultimate_validate_command` 生成你的验证工作流，然后无论何时需要对代码有完全信心，都可以使用 `/validate`。
 
-The generated command adapts to YOUR codebase and tests it thoroughly.
+生成的命令会适应你的代码库并彻底测试它。

@@ -1,87 +1,87 @@
-# 🚀 AI Coding Workflows
+# 🚀 AI 编码工作流
 
-A comprehensive framework for developing effective AI coding workflows, with three phases - **Planning**, **Implementation**, and **Validation**.
+一个用于开发有效 AI 编码工作流的全面框架，包含三个阶段 —— **规划**、**实施**和**验证**。
 
-## 🧠 Primary Mental Model
+## 🧠 核心思维模型
 
-The core philosophy centers around **Context Engineering** - systematically preparing and organizing information to maximize the effectiveness of AI coding assistants.
+核心理念围绕 **上下工程** —— 系统地准备和组织信息，以最大化 AI 编程助手的有效性。
 
-## 📋 Phase 1: Planning
+## 📋 阶段 1：规划
 
-### 1. 🎨 Vibe Planning
-Use the `/primer` slash command to kickstart your exploration:
-- **New projects**: Research online resources, similar projects, explore architecture and tech stack options
-- **Existing projects**: Analyze and understand the current codebase using the **Codebase Analyst** sub-agent
-- Focus: Unstructured exploration of ideas, concepts, and possibilities
+### 1. 🎨 感知规划
+使用 `/primer` 斜杠命令来启动你的探索：
+- **新项目**：研究在线资源、类似项目，探索架构和技术栈选项
+- **现有项目**：使用 **代码库分析器** sub-agent 分析和理解当前代码库
+- 重点：思想、概念和可能性的非结构化探索
 
-### 2. 📝 Create INITIAL.md (PRD)
-Generate a detailed Product Requirements Document:
-- **New projects**: High-level MVP with supporting documentation references
-- **Existing projects**: Focused, detailed requirements with integration points
+### 2. 📝 创建 INITIAL.md（PRD）
+生成详细的产品需求文档：
+- **新项目**：带有支持文档引用的高级 MVP
+- **现有项目**：带有集成点的专注、详细需求
 
-### 3. ⚙️ Context Engineering Components
-Prepare these essential elements using slash commands:
+### 3. ⚙️ 上下工程组件
+使用斜杠命令准备这些基本要素：
 
-- **RAG** (Retrieval-Augmented Generation)
-- **Task Management**
-- **Memory Systems**
-- **Prompt Engineering**
+- **RAG**（检索增强生成）
+- **任务管理**
+- **记忆系统**
+- **提示工程**
 
-#### 🛠️ Supporting Tools:
+#### 🛠️ 支持工具：
 - Archon
-- PRP Framework
-- Web Search
-- GitHub Spec Kit
+- PRP 框架
+- 网络搜索
+- GitHub 规范工具包
 
-### 📊 Plan of Attack
-Use the `/create-plan` slash command to generate a structured implementation strategy based on your INITIAL.md and context engineering setup.
+### 📊 实施计划
+使用 `/create-plan` 斜杠命令根据你的 INITIAL.md 和上下工程设置生成结构化的实施策略。
 
-## ⚡ Phase 2: Implementation
+## ⚡ 阶段 2：实施
 
-### 🎯 Execute Task by Task
-- Use the `/execute-plan` slash command to systematically work through your plan of attack
-- Follow the structured plan created during planning
-- Leverage the context engineering foundation
+### 🎯 逐任务执行
+- 使用 `/execute-plan` 斜杠命令系统地处理你的实施计划
+- 遵循在规划期间创建的结构化计划
+- 利用上下工程基础
 
-### 🔍 Trust but Verify
-Monitor the AI assistant to ensure it:
-- Uses MCP servers correctly
-- Reads/edits appropriate files
-- Leverages task management properly
-- Produces clear "thinking" tokens showing understanding
+### 🔍 信任但验证
+监控 AI 助手以确保它：
+- 正确使用 MCP 服务器
+- 读取/编辑适当的文件
+- 正确利用任务管理
+- 生成清晰的"思考"token 显示理解
 
-## ✅ Phase 3: Validation
+## ✅ 阶段 3：验证
 
-### 📊 Code Review Process
-**AI Assistant Validation**:
-- Performs automated code review using the **Validator** sub-agent
-- Runs unit tests
-- Runs integration tests
+### 📊 代码审查流程
+**AI 助手验证**：
+- 使用 **验证器** sub-agent 执行自动化代码审查
+- 运行单元测试
+- 运行集成测试
 
-**Human Validation**:
-- Strategic oversight
-- Manual testing
+**人工验证**：
+- 战略监督
+- 手动测试
 
-## 🔧 Key Components
+## 🔧 关键组件
 
-### 🌐 Global Rules
-- Subagents coordination (**Codebase Analyst** & **Validator**)
-- Slash commands integration (`/primer`, `/create-plan`, `/execute-plan`)
-- Consistent workflows across phases
+### 🌐 全局规则
+- Subagents 协调（**代码库分析器** & **验证器**）
+- 斜杠命令集成（`/primer`、`/create-plan`、`/execute-plan`）
+- 各阶段的一致工作流
 
-### 🎯 Slash Commands Reference
-- **`/primer`**: Initialize vibe planning phase with exploration prompts
-- **`/create-plan`**: Generate structured plan of attack from PRD
-- **`/execute-plan`**: Systematically implement the created plan
+### 🎯 斜杠命令参考
+- **`/primer`**：使用探索提示初始化感知规划阶段
+- **`/create-plan`**：从 PRD 生成结构化实施计划
+- **`/execute-plan`**：系统地实施创建的计划
 
 ### 🤖 Sub-Agents
-- **Codebase Analyst**: Specializes in understanding and analyzing existing codebases
-- **Validator**: Focuses on systematic code review and quality assurance
+- **代码库分析器**：专长于理解和分析现有代码库
+- **验证器**：专注于系统化代码审查和质量保证
 
-### 🏆 Success Factors
-- **Structured approach**: Each phase builds on the previous
-- **Context preparation**: Thorough setup enables better AI performance  
-- **Iterative refinement**: Trust but verify at each step
-- **Tool integration**: Leverage specialized tools for specific tasks
+### 🏆 成功因素
+- **结构化方法**：每个阶段都建立在前一个阶段的基础上
+- **上下文准备**：彻底的设置实现更好的 AI 性能
+- **迭代优化**：每一步都信任但验证
+- **工具集成**：利用专门工具处理特定任务
 
-This framework transforms ad-hoc AI interactions into a systematic, repeatable process that consistently produces high-quality code and documentation. 🎉
+此框架将临时的 AI 交互转变为系统化、可重复的过程，始终产生高质量的代码和文档。🎉

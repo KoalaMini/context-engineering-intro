@@ -1,15 +1,15 @@
-## FEATURE:
+## 功能特性：
 
-[Insert your feature here]
+[在此处插入你的功能]
 
-## EXAMPLES:
+## 示例：
 
-[Provide and explain examples that you have in the `examples/` folder]
+[提供并解释你在 `examples/` 文件夹中的示例]
 
-## DOCUMENTATION:
+## 文档：
 
-[List out any documentation (web pages, sources for an MCP server like Crawl4AI RAG, etc.) that will need to be referenced during development]
+[列出开发期间需要引用的任何文档（网页、MCP 服务器资源如 Crawl4AI RAG 等）]
 
-## OTHER CONSIDERATIONS:
+## 其他注意事项：
 
-[Any other considerations or specific requirements - great place to include gotchas that you see AI coding assistants miss with your projects a lot]
+[任何其他考虑事项或特定需求 - 适合在此处包含你觉得 AI 编程助手在你的项目中经常遗漏的陷阱]

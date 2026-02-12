@@ -1,189 +1,189 @@
-# Pydantic AI Context Engineering Template
+# Pydantic AI 上下文工程模板
 
-A comprehensive template for building production-grade AI agents using Pydantic AI with context engineering best practices, tools integration, structured outputs, and comprehensive testing patterns.
+一个使用 Pydantic AI 构建生产级 AI agent 的全面模板，包含上下工程最佳实践、工具集成、结构化输出和全面的测试模式。
 
-## 🚀 Quick Start - Copy Template
+## 🚀 快速开始 - 复制模板
 
-**Get started in 2 minutes:**
+**2 分钟内开始：**
 
 ```bash
-# Clone the context engineering repository
+# 克隆上下文工程仓库
 git clone https://github.com/coleam00/Context-Engineering-Intro.git
 cd Context-Engineering-Intro/use-cases/pydantic-ai
 
-# 1. Copy this template to your new project
+# 1. 将此模板复制到你的新项目
 python copy_template.py /path/to/my-agent-project
 
-# 2. Navigate to your project
+# 2. 导航到你的项目
 cd /path/to/my-agent-project
 
-# 3. Start building with the PRP workflow
-# Fill out PRPs/INITIAL.md with the agent you want to create
+# 3. 使用 PRP 工作流开始构建
+# 用你想创建的 agent 填写 PRPs/INITIAL.md
 
-# 4. Generate the PRP based on your detailed requirements (validate the PRP after generating!)
+# 4. 根据你的详细需求生成 PRP（生成后验证 PRP！）
 /generate-pydantic-ai-prp PRPs/INITIAL.md
 
-# 5. Execute the PRP to create your Pydantic AI agent
+# 5. 执行 PRP 创建你的 Pydantic AI agent
 /execute-pydantic-ai-prp PRPs/generated_prp.md
 ```
 
-If you are not using Claude Code, you can simply tell your AI coding assistant to use the generate-pydantic-ai-prp and execute-pydantic-ai-prp slash commands in .claude/commands as prompts.
+如果你不使用 Claude Code，只需告诉你的 AI 编程助手使用 .claude/commands 中的 generate-pydantic-ai-prp 和 execute-pydantic-ai-prp 斜杠命令作为提示。
 
-## 📖 What is This Template?
+## 📖 这个模板是什么？
 
-This template provides everything you need to build sophisticated Pydantic AI agents using proven context engineering workflows. It combines:
+此模板提供了使用验证的上下工程工作流构建复杂 Pydantic AI agent 所需的一切。它结合了：
 
-- **Pydantic AI Best Practices**: Type-safe agents with tools, structured outputs, and dependency injection
-- **Context Engineering Workflows**: Proven PRP (Product Requirements Prompts) methodology
-- **Working Examples**: Complete agent implementations you can learn from and extend
+- **Pydantic AI 最佳实践**：具有工具、结构化输出和依赖注入的类型安全 agent
+- **上下工程工作流**：验证的 PRP（产品需求提示词）方法论
+- **可用示例**：完整的 agent 实现，你可以学习和扩展
 
-## 🎯 PRP Framework Workflow
+## 🎯 PRP 框架工作流
 
-This template uses a 3-step context engineering workflow for building AI agents:
+此模板使用 3 步上下工程工作流构建 AI agent：
 
-### 1. **Define Requirements** (`PRPs/INITIAL.md`)
-Start by clearly defining what your agent needs to do:
+### 1. **定义需求**（`PRPs/INITIAL.md`）
+从清晰地定义你的 agent 需要做的事情开始：
 ```markdown
-# Customer Support Agent - Initial Requirements
+# 客户支持 Agent - 初始需求
 
-## Overview
-Build an intelligent customer support agent that can handle inquiries, 
-access customer data, and escalate issues appropriately.
+## 概述
+构建一个智能的客户支持 agent，可以处理查询、
+访问客户数据并适当升级问题。
 
-## Core Requirements
-- Multi-turn conversations with context and memory
-- Customer authentication and account access
-- Account balance and transaction queries
-- Payment processing and refund handling
+## 核心需求
+- 带有上下文和记忆的多轮对话
+- 客户身份验证和账户访问
+- 账户余额和交易查询
+- 支付处理和退款处理
 ...
 ```
 
-### 2. **Generate Implementation Plan** 
+### 2. **生成实施计划**
 ```bash
 /generate-pydantic-ai-prp PRPs/INITIAL.md
 ```
-This creates a comprehensive 'Product Requirements Prompts' document that includes:
-- Pydantic AI technology research and best practices
-- Agent architecture design with tools and dependencies
-- Implementation roadmap with validation loops
-- Security patterns and production considerations
+这将创建一个全面的"产品需求提示词"文档，包括：
+- Pydantic AI 技术研究和最佳实践
+- 带有工具和依赖的 agent 架构设计
+- 带有验证循环的实施路线图
+- 安全模式和生产考虑
 
-### 3. **Execute Implementation**
+### 3. **执行实施**
 ```bash
 /execute-pydantic-ai-prp PRPs/your_agent.md
 ```
-This implements the complete agent based on the PRP, including:
-- Agent creation with proper model provider configuration
-- Tool integration with error handling and validation
-- Structured output models with Pydantic validation
-- Comprehensive testing with TestModel and FunctionModel
+这将基于 PRP 实施完整的 agent，包括：
+- 带有适当模型提供商配置的 agent 创建
+- 带有错误处理和验证的工具集成
+- 带有 Pydantic 验证的结构化输出模型
+- 使用 TestModel 和 FunctionModel 的全面测试
 
-## 📂 Template Structure
+## 📂 模板结构
 
 ```
 pydantic-ai/
-├── CLAUDE.md                           # Pydantic AI global development rules
-├── copy_template.py                    # Template deployment script
+├── CLAUDE.md                           # Pydantic AI 全局开发规则
+├── copy_template.py                    # 模板部署脚本
 ├── .claude/commands/
-│   ├── generate-pydantic-ai-prp.md     # PRP generation for agents
-│   └── execute-pydantic-ai-prp.md      # PRP execution for agents
+│   ├── generate-pydantic-ai-prp.md     # agent 的 PRP 生成
+│   └── execute-pydantic-ai-prp.md      # agent 的 PRP 执行
 ├── PRPs/
 │   ├── templates/
-│   │   └── prp_pydantic_ai_base.md     # Base PRP template for agents
-│   └── INITIAL.md                      # Example agent requirements
+│   │   └── prp_pydantic_ai_base.md     # agent 的基础 PRP 模板
+│   └── INITIAL.md                      # 示例 agent 需求
 ├── examples/
-│   ├── basic_chat_agent/               # Simple conversational agent
-│   │   ├── agent.py                    # Agent with memory and context
-│   │   └── README.md                   # Usage guide
-│   ├── tool_enabled_agent/             # Agent with external tools
-│   │   ├── agent.py                    # Web search + calculator tools
-│   │   └── requirements.txt            # Dependencies
-│   └── testing_examples/               # Comprehensive testing patterns
-│       ├── test_agent_patterns.py      # TestModel, FunctionModel examples
-│       └── pytest.ini                  # Test configuration
-└── README.md                           # This file
+│   ├── basic_chat_agent/               # 简单的对话 agent
+│   │   ├── agent.py                    # 带有记忆和上下文的 agent
+│   │   └── README.md                   # 使用指南
+│   ├── tool_enabled_agent/             # 带有外部工具的 agent
+│   │   ├── agent.py                    # 网络搜索 + 计算器工具
+│   │   └── requirements.txt            # 依赖项
+│   └── testing_examples/               # 全面的测试模式
+│       ├── test_agent_patterns.py      # TestModel、FunctionModel 示例
+│       └── pytest.ini                  # 测试配置
+└── README.md                           # 本文件
 ```
 
-## 🤖 Agent Examples Included
+## 🤖 包含的 Agent 示例
 
-### 1. Main Agent Reference (`examples/main_agent_reference/`)
-**The canonical reference implementation** showing proper Pydantic AI patterns:
-- Environment-based configuration with `settings.py` and `providers.py`
-- Clean separation of concerns between email and research agents
-- Proper file structure to separate prompts, tools, agents, and Pydantic models
-- Tool integration with external APIs (Gmail, Brave Search)
+### 1. 主 Agent 参考（`examples/main_agent_reference/`）
+**规范参考实现**展示正确的 Pydantic AI 模式：
+- 基于环境的配置，使用 `settings.py` 和 `providers.py`
+- email 和 research agent 之间的清晰分离
+- 正确的文件结构，分离 prompts、tools、agents 和 Pydantic models
+- 带有外部 API（Gmail、Brave 搜索）的工具集成
 
-**Key Files:**
-- `settings.py`: Environment configuration with pydantic-settings
-- `providers.py`: Model provider abstraction with `get_llm_model()`
-- `research_agent.py`: Multi-tool agent with web search and email integration
-- `email_agent.py`: Specialized agent for Gmail draft creation
+**关键文件：**
+- `settings.py`：使用 pydantic-settings 的环境配置
+- `providers.py`：带有 `get_llm_model()` 的模型提供商抽象
+- `research_agent.py`：多工具 agent，带有网络搜索和邮件集成
+- `email_agent.py`：用于 Gmail 草稿创建的专用 agent
 
-### 2. Basic Chat Agent (`examples/basic_chat_agent/`)
-A simple conversational agent demonstrating core patterns:
-- **Environment-based model configuration** (follows main_agent_reference)
-- **String output by default** (no `result_type` unless needed)
-- System prompts (static and dynamic)
-- Conversation memory with dependency injection
+### 2. 基本聊天 Agent（`examples/basic_chat_agent/`）
+演示核心模式的简单对话 agent：
+- **基于环境的模型配置**（遵循 main_agent_reference）
+- **默认字符串输出**（除非需要，否则不使用 `result_type`）
+- 系统提示词（静态和动态）
+- 带有依赖注入的对话记忆
 
-**Key Features:**
-- Simple string responses (not structured output)
-- Settings-based configuration pattern
-- Conversation context tracking
-- Clean, minimal implementation
+**关键功能：**
+- 简单的字符串响应（不是结构化输出）
+- 基于设置的配置模式
+- 对话上下文跟踪
+- 清晰、最少化的实现
 
-### 3. Tool-Enabled Agent (`examples/tool_enabled_agent/`)
-An agent with tool integration capabilities:
-- **Environment-based configuration** (follows main_agent_reference)
-- **String output by default** (no unnecessary structure)
-- Web search and calculation tools
-- Error handling and retry mechanisms
+### 3. 工具启用 Agent（`examples/tool_enabled_agent/`）
+具有工具集成功能的 agent：
+- **基于环境的配置**（遵循 main_agent_reference）
+- **默认字符串输出**（没有不必要的结构）
+- 网络搜索和计算工具
+- 错误处理和重试机制
 
-**Key Features:**
-- `@agent.tool` decorator patterns
-- RunContext for dependency injection
-- Tool error handling and recovery
-- Simple string responses from tools
+**关键功能：**
+- `@agent.tool` 装饰器模式
+- 用于依赖注入的 RunContext
+- 工具错误处理和恢复
+- 来自工具的简单字符串响应
 
-### 4. Structured Output Agent (`examples/structured_output_agent/`)
-**NEW**: Shows when to use `result_type` for data validation:
-- **Environment-based configuration** (follows main_agent_reference)
-- **Structured output with Pydantic validation** (when specifically needed)
-- Data analysis with statistical tools
-- Professional report generation
+### 4. 结构化输出 Agent（`examples/structured_output_agent/`）
+**新增**：展示何时使用 `result_type` 进行数据验证：
+- **基于环境的配置**（遵循 main_agent_reference）
+- **带有 Pydantic 验证的结构化输出**（特定需要时）
+- 带有统计工具的数据分析
+- 专业报告生成
 
-**Key Features:**
-- Demonstrates proper use of `result_type`
-- Pydantic validation for business reports
-- Data analysis tools with numerical statistics
-- Clear documentation on when to use structured vs string output
+**关键功能：**
+- 演示 `result_type` 的正确用法
+- 业务报告的 Pydantic 验证
+- 带有数值统计的数据分析工具
+- 何时使用结构化与字符串输出的清晰文档
 
-### 5. Testing Examples (`examples/testing_examples/`)
-Comprehensive testing patterns for Pydantic AI agents:
-- TestModel for rapid development validation
-- FunctionModel for custom behavior testing
-- Agent.override() for test isolation
-- Pytest fixtures and async testing
+### 5. 测试示例（`examples/testing_examples/`）
+Pydantic AI agent 的全面测试模式：
+- TestModel 用于快速开发验证
+- FunctionModel 用于自定义行为测试
+- Agent.override() 用于测试隔离
+- Pytest fixtures 和异步测试
 
-**Key Features:**
-- Unit testing without API costs
-- Mock dependency injection
-- Tool validation and error scenario testing
-- Integration testing patterns
+**关键功能：**
+- 无 API 成本的单元测试
+- Mock 依赖注入
+- 工具验证和错误场景测试
+- 集成测试模式
 
-## 📚 Additional Resources
+## 📚 其他资源
 
-- **Official Pydantic AI Documentation**: https://ai.pydantic.dev/
-- **Context Engineering Methodology**: See main repository README
+- **官方 Pydantic AI 文档**：https://ai.pydantic.dev/
+- **上下工程方法论**：见主仓库 README
 
-## 🆘 Support & Contributing
+## 🆘 支持与贡献
 
-- **Issues**: Report problems with the template or examples
-- **Improvements**: Contribute additional examples or patterns
-- **Questions**: Ask about Pydantic AI integration or context engineering
+- **问题**：报告模板或示例的问题
+- **改进**：贡献额外的示例或模式
+- **问题**：询问 Pydantic AI 集成或上下工程
 
-This template is part of the larger Context Engineering framework. See the main repository for more context engineering templates and methodologies.
+此模板是更大上下工程框架的一部分。查看主仓库了解更多上下工程模板和方法论。
 
 ---
 
-**Ready to build production-grade AI agents?** Start with `python copy_template.py my-agent-project` and follow the PRP workflow! 🚀
+**准备好构建生产级 AI agent 了吗？** 从 `python copy_template.py my-agent-project` 开始并遵循 PRP 工作流！🚀
