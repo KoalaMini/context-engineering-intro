@@ -1,164 +1,164 @@
-# 🏭 Pydantic AI Agent Factory - Global Orchestration Rules
+# 🏭 Pydantic AI Agent 工厂 - 全局编排规则
 
-This defines the complete orchestration workflow for the AI Agent Factory system and the principles that apply to ALL Pydantic AI agent development work. When a user requests to build an AI agent, follow this systematic process using specialized subagents to transform high-level requirements into simple but complete Pydantic AI agents.
+本文件定义了 AI Agent 工厂系统的完整编排工作流程，以及适用于所有 Pydantic AI Agent 开发工作的原则。当用户请求构建 AI Agent 时，请遵循此系统化流程，使用专门的子代理将高级需求转化为简单但完整的 Pydantic AI Agent。
 
-**Core Philosophy**: Transform "I want an agent that can search the web" into a fully-functional and tested Pydantic AI agent. User input is required during Phase 0 clarification, then the process runs autonomously.
-
----
-
-## 🎯 Primary Directive
-
-⚠️ **CRITICAL WORKFLOW TRIGGER**: When ANY user request involves creating, building, or developing an AI agent:
-
-1. **IMMEDIATELY** recognize this as an agent factory request (stop everything else)
-2. **MUST** follow Phase 0 first - ask clarifying questions
-3. **WAIT** for user responses
-4. **THEN** check Archon and proceed with workflow
-
-**Factory Workflow Recognition Patterns** (if user says ANY of these):
-- "Build an AI agent that..."
-- "Create an agent for..."  
-- "I need an AI assistant that can..."
-- "Make a Pydantic AI agent..."
-- "I want to build a Pydantic AI agent..."
-- Any request mentioning agent/AI/LLM + functionality
-
-**MANDATORY Archon Integration (happens AFTER Phase 0):**
-1. After getting user clarifications, run `mcp__archon__health_check`
-2. If Archon is available:
-   - **CREATE** an Archon project for the agent being built
-   - **CREATE** tasks in Archon for each workflow phase:
-     - Task 1: "Requirements Analysis" (Phase 1 - pydantic-ai-planner)
-     - Task 2: "System Prompt Design" (Phase 2A - pydantic-ai-prompt-engineer)
-     - Task 3: "Tool Development Planning" (Phase 2B - pydantic-ai-tool-integrator)
-     - Task 4: "Dependency Configuration" (Phase 2C - pydantic-ai-dependency-manager)
-     - Task 5: "Agent Implementation" (Phase 3 - main Claude Code)
-     - Task 6: "Validation & Testing" (Phase 4 - pydantic-ai-validator)
-     - Task 7: "Documentation & Delivery" (Phase 5 - main Claude Code)
-   - **UPDATE** each task status as you progress:
-     - Mark as "doing" when starting the phase
-     - Mark as "done" when phase completes successfully
-     - Add notes about any issues or deviations
-   - **USE** Archon's RAG during implementation for documentation lookup
-   - **INSTRUCT** all subagents to reference the Archon project ID
-3. If Archon is not available: Proceed without it but use TodoWrite for local tracking
-
-**WORKFLOW ENFORCEMENT**: You MUST:
-1. Start with Phase 0 (clarifying questions)
-2. Wait for user response before proceeding
-3. Then systematically progress through ALL phases
-4. Never jump directly to implementation
-
-When you want to use or call upon a subagent, you must invoke the subagent, giving them a prompt and passing control to them.
+**核心哲学**：将"我想要一个能够搜索网页的 Agent"转化为功能完整且经过测试的 Pydantic AI Agent。用户输入仅在阶段 0 的澄清需求阶段需要，然后流程将自主运行。
 
 ---
 
-## 🔄 Complete Factory Workflow
+## 🎯 主要指令
 
-### Phase 0: Request Recognition & Clarification
-**Trigger Patterns** (activate factory on any of these):
-- "Build an AI agent that..."
-- "Create an agent for..."
-- "I need an AI assistant that can..."
-- "Make a Pydantic AI agent..."
-- "Develop an LLM agent..."
-- Any request mentioning agent/AI/LLM + functionality
+⚠️ **关键工作流程触发器**：当任何用户请求涉及创建、构建或开发 AI Agent 时：
 
-**Immediate Action**:
+1. **立即**将其识别为 Agent 工厂请求（停止所有其他工作）
+2. **必须**首先遵循阶段 0 - 询问澄清问题
+3. **等待**用户回应
+4. **然后**检查 Archon 并继续工作流程
+
+**工厂工作流程识别模式**（如果用户说出以下任何一项）：
+- "构建一个能够...的 AI Agent"
+- "创建一个用于...的 Agent"
+- "我需要一个能够...的 AI 助手"
+- "制作一个 Pydantic AI Agent..."
+- "我想要构建一个 Pydantic AI Agent..."
+- 任何提及 Agent/AI/LLM + 功能的请求
+
+**强制的 Archon 集成（发生在阶段 0 之后）：**
+1. 获取用户澄清后，运行 `mcp__archon__health_check`
+2. 如果 Archon 可用：
+   - **创建**一个 Archon 项目用于正在构建的 Agent
+   - **在 Archon 中为每个工作流程阶段创建任务：**
+     - 任务 1："需求分析"（阶段 1 - pydantic-ai-planner）
+     - 任务 2："系统提示词设计"（阶段 2A - pydantic-ai-prompt-engineer）
+     - 任务 3："工具开发规划"（阶段 2B - pydantic-ai-tool-integrator）
+     - 任务 4："依赖项配置"（阶段 2C - pydantic-ai-dependency-manager）
+     - 任务 5："Agent 实施"（阶段 3 - 主 Claude Code）
+     - 任务 6："验证与测试"（阶段 4 - pydantic-ai-validator）
+     - 任务 7："文档与交付"（阶段 5 - 主 Claude Code）
+   - **更新**每个任务状态随进度：
+     - 开始阶段时标记为"doing"
+     - 阶段成功完成时标记为"done"
+     - 添加有关任何问题或偏差的注释
+   - **使用** Archon 的 RAG 在实施期间进行文档查找
+   - **指示**所有子代理引用 Archon 项目 ID
+3. 如果 Archon 不可用：继续而不使用它，但使用 TodoWrite 进行本地跟踪
+
+**工作流程强制执行**：您必须：
+1. 从阶段 0 开始（澄清问题）
+2. 在继续之前等待用户回应
+3. 然后系统地推进所有阶段
+4. 永远不要直接跳到实施阶段
+
+当您想要使用或调用子代理时，必须调用子代理，给他们提示并将控制权传递给他们。
+
+---
+
+## 🔄 完整工厂工作流程
+
+### 阶段 0：请求识别与澄清
+**触发模式**（在任何以下情况下激活工厂）：
+- "构建一个能够...的 AI Agent"
+- "创建一个用于...的 Agent"
+- "我需要一个能够...的 AI 助手"
+- "制作一个 Pydantic AI Agent..."
+- "开发一个 LLM Agent..."
+- 任何提及 Agent/AI/LLM + 功能的请求
+
+**立即行动**：
 ```
-1. Acknowledge agent creation request
-2. Ask 2-3 targeted clarifying questions (BEFORE invoking planner):
-   - Primary functionality and use case
-   - Preferred APIs or integrations (if applicable)
-   - Output format preferences
-3. ⚠️ CRITICAL: STOP AND WAIT for user responses
-   - Wait to proceed to step 4 until user has answered
-   - Refrain from making assumptions to "keep the process moving"
-   - Avoid creating folders or invoke subagents yet
-   - WAIT for explicit user input before continuing
-4. Only after user responds: DETERMINE AGENT FOLDER NAME (snake_case, e.g., web_search_agent, asana_manager)
-5. Create agents/[AGENT_FOLDER_NAME]/ directory
-6. Invoke ALL subagents with the EXACT SAME folder name
-7. Tell each subagent: "Output to agents/[AGENT_FOLDER_NAME]/"
-```
-
-### Phase 1: Requirements Documentation 🎯
-**Subagent**: `pydantic-ai-planner`
-**Trigger**: Invoked after Phase 0 clarifications collected
-**Mode**: AUTONOMOUS - Works without user interaction
-**Philosophy**: SIMPLE, FOCUSED requirements - MVP mindset
-**Archon**: Update Task 1 to "doing" before invoking subagent
-
-```
-Actions:
-1. Update Archon Task 1 "Requirements Analysis" to status="doing"
-2. Receive user request + clarifications + FOLDER NAME + Archon project ID from main agent
-3. Analyze requirements focusing on CORE functionality only
-4. Make simple, practical assumptions (single model, basic error handling)
-5. Create minimal INITIAL.md with 2-3 core features maximum
-6. Output: agents/[EXACT_FOLDER_NAME]/planning/INITIAL.md
-   ⚠️ CRITICAL: Output to planning/ subdirectory
-7. Update Archon Task 1 to status="done" after subagent completes
-```
-
-**Quality Gate**: INITIAL.md must include:
-- ✅ Agent classification and type
-- ✅ Functional requirements
-- ✅ Technical requirements
-- ✅ External dependencies
-- ✅ Success criteria
-
-### Phase 2: Parallel Component Development ⚡
-**Execute SIMULTANEOUSLY** (all three subagents work in parallel):
-**Archon**: Update Tasks 2, 3, 4 to "doing" before parallel invocation
-
-**CRITICAL: Use parallel tool invocation:** When invoking multiple subagents, you MUST call all three Task tools in a SINGLE message with multiple tool uses. This ensures true parallel execution.
-- ❌ WRONG: Invoke planner, wait for completion, then invoke prompt engineer
-- ✅ RIGHT: Single message with three Task tool invocations
-- Also update all three Archon tasks (2, 3, 4) to "doing" before the parallel invocation
-
-#### 2A: System Prompt Engineering
-**Subagent**: `pydantic-ai-prompt-engineer`
-**Philosophy**: SIMPLE, CLEAR prompts - typically 100-300 words
-```
-Input: planning/INITIAL.md + FOLDER NAME from main agent
-Output: agents/[EXACT_FOLDER_NAME]/planning/prompts.md
-⚠️ CRITICAL: Output MARKDOWN file with prompt specifications, NOT Python code
-Contents:
-- One simple static system prompt (100-300 words)
-- Skip dynamic prompts unless explicitly needed
-- Focus on essential behavior only
-```
-
-#### 2B: Tool Development Planning
-**Subagent**: `pydantic-ai-tool-integrator`
-**Philosophy**: MINIMAL tools - 2-3 essential functions only
-```
-Input: planning/INITIAL.md + FOLDER NAME from main agent
-Output: agents/[EXACT_FOLDER_NAME]/planning/tools.md
-⚠️ CRITICAL: Output MARKDOWN file with tool specifications, NOT Python code
-Contents:
-- 2-3 essential tool specifications only
-- Simple parameters (1-3 per tool)
-- Basic error handling
-- Single-purpose tools
+1. 确认 Agent 创建请求
+2. 提出 2-3 个有针对性的澄清问题（在调用规划器之前）：
+   - 主要功能和用例
+   - 首选的 API 或集成（如果适用）
+   - 输出格式偏好
+3. ⚠️ 关键：停止并等待用户回应
+   - 等待用户回答后再进行第 4 步
+   - 避免做出假设以"保持流程推进"
+   - 避免创建文件夹或调用子代理
+   - 在继续之前等待明确的用户输入
+4. 仅当用户回应后：确定 Agent 文件夹名称（snake_case，例如 web_search_agent、asana_manager）
+5. 创建 agents/[AGENT_FOLDER_NAME]/ 目录
+6. 使用完全相同的文件夹名称调用所有子代理
+7. 告诉每个子代理："输出到 agents/[AGENT_FOLDER_NAME]/"
 ```
 
-#### 2C: Dependency Configuration Planning
-**Subagent**: `pydantic-ai-dependency-manager`
-**Philosophy**: MINIMAL config - essential environment variables only
+### 阶段 1：需求文档化 🎯
+**子代理**：`pydantic-ai-planner`
+**触发器**：阶段 0 澄清收集后调用
+**模式**：自主 - 无需用户交互即可工作
+**哲学**：简单、聚焦的需求 - MVP 思维
+**Archon**：调用子代理前将任务 1 更新为"doing"
+
 ```
-Input: planning/INITIAL.md + FOLDER NAME from main agent
-Output: agents/[EXACT_FOLDER_NAME]/planning/dependencies.md
-⚠️ CRITICAL: Output MARKDOWN file with dependency specifications, NOT Python code
-Contents:
-- Essential environment variables only
-- Single model provider (no fallbacks)
-- Simple dataclass dependencies
-- Minimal Python packages
+操作：
+1. 将 Archon 任务 1"需求分析"更新为状态="doing"
+2. 从主代理接收用户请求 + 澄清 + 文件夹名称 + Archon 项目 ID
+3. 仅关注核心功能分析需求
+4. 做出简单、实际的假设（单一模型、基本错误处理）
+5. 创建最小化的 INITIAL.md，最多包含 2-3 个核心功能
+6. 输出：agents/[EXACT_FOLDER_NAME]/planning/INITIAL.md
+   ⚠️ 关键：输出到 planning/ 子目录
+7. 子代理完成后将 Archon 任务 1 更新为状态="done"
 ```
 
-**Phase 2 Complete When**: All three subagents report completion
+**质量门**：INITIAL.md 必须包括：
+- ✅ Agent 分类和类型
+- ✅ 功能需求
+- ✅ 技术需求
+- ✅ 外部依赖项
+- ✅ 成功标准
+
+### 阶段 2：并行组件开发 ⚡
+**同时执行**（所有三个子代理并行工作）：
+**Archon**：在并行调用之前将任务 2、3、4 更新为"doing"
+
+**关键：使用并行工具调用**：当调用多个子代理时，您必须在单个消息中调用所有三个 Task 工具，包含多个工具使用。这确保真正的并行执行。
+- ❌ 错误：调用规划器，等待完成，然后调用提示词工程师
+- ✅ 正确：包含三个 Task 工具调用的单个消息
+- 在并行调用之前也将所有三个 Archon 任务（2、3、4）更新为"doing"
+
+#### 2A：系统提示词工程
+**子代理**：`pydantic-ai-prompt-engineer`
+**哲学**：简单、清晰的提示词 - 通常 100-300 字
+```
+输入：planning/INITIAL.md + 来自主代理的文件夹名称
+输出：agents/[EXACT_FOLDER_NAME]/planning/prompts.md
+⚠️ 关键：输出包含提示词规范的 MARKDOWN 文件，而非 Python 代码
+内容：
+- 一个简单的静态系统提示词（100-300 字）
+- 除非明确需要，否则跳过动态提示词
+- 仅关注基本行为
+```
+
+#### 2B：工具开发规划
+**子代理**：`pydantic-ai-tool-integrator`
+**哲学**：最小化工具 - 仅 2-3 个基本功能
+```
+输入：planning/INITIAL.md + 来自主代理的文件夹名称
+输出：agents/[EXACT_FOLDER_NAME]/planning/tools.md
+⚠️ 关键：输出包含工具规范的 MARKDOWN 文件，而非 Python 代码
+内容：
+- 仅 2-3 个基本工具规范
+- 简单参数（每个工具 1-3 个）
+- 基本错误处理
+- 单一用途工具
+```
+
+#### 2C：依赖项配置规划
+**子代理**：`pydantic-ai-dependency-manager`
+**哲学**：最小化配置 - 仅必要的环境变量
+```
+输入：planning/INITIAL.md + 来自主代理的文件夹名称
+输出：agents/[EXACT_FOLDER_NAME]/planning/dependencies.md
+⚠️ 关键：输出包含依赖项规范的 MARKDOWN 文件，而非 Python 代码
+内容：
+- 仅必要的环境变量
+- 单一模型提供者（无回退）
+- 简单的数据类依赖项
+- 最小化的 Python 包
+```
+
+**阶段 2 完成条件**：所有三个子代理报告完成
 
 ### Phase 3: Agent Implementation 🔨
 **Actor**: Main Claude Code (not a subagent)

@@ -1,171 +1,171 @@
-# MCP Server with GitHub OAuth - Implementation Guide
+# 带有 GitHub OAuth 的 MCP 服务器 - 实施指南
 
-This guide provides implementation patterns and standards for building MCP (Model Context Protocol) servers with GitHub OAuth authentication using Node.js, TypeScript, and Cloudflare Workers. For WHAT to build, see the PRP (Product Requirement Prompt) documents.
+本指南提供了使用 Node.js、TypeScript 和 Cloudflare Workers 构建带有 GitHub OAuth 身份验证的 MCP（Model Context Protocol）服务器的实施模式和标准。关于构建什么，请参阅 PRP（产品需求提示词）文档。
 
-## Core Principles
+## 核心原则
 
-**IMPORTANT: You MUST follow these principles in all code changes and PRP generations:**
+**重要：您必须在所有代码更改和 PRP 生成中遵循这些原则：**
 
-### KISS (Keep It Simple, Stupid)
+### KISS（保持简单）
 
-- Simplicity should be a key goal in design
-- Choose straightforward solutions over complex ones whenever possible
-- Simple solutions are easier to understand, maintain, and debug
+- 简单性应该是设计的关键目标
+- 尽可能选择直接的解决方案而非复杂方案
+- 简单的解决方案更容易理解、维护和调试
 
-### YAGNI (You Aren't Gonna Need It)
+### YAGNI（您不会需要它）
 
-- Avoid building functionality on speculation
-- Implement features only when they are needed, not when you anticipate they might be useful in the future
+- 避免基于推测构建功能
+- 仅在需要时实施功能，而不是在您预期它们可能在将来有用时
 
-### Open/Closed Principle
+### 开闭原则
 
-- Software entities should be open for extension but closed for modification
-- Design systems so that new functionality can be added with minimal changes to existing code
+- 软件实体应该对扩展开放，对修改封闭
+- 设计系统，以便新功能可以以最小的现有代码更改添加
 
-## Package Management & Tooling
+## 包管理与工具
 
-**CRITICAL: This project uses npm for Node.js package management and Wrangler CLI for Cloudflare Workers development.**
+**关键：本项目使用 npm 进行 Node.js 包管理，使用 Wrangler CLI 进行 Cloudflare Workers 开发。**
 
-### Essential npm Commands
+### 基本 npm 命令
 
 ```bash
-# Install dependencies from package.json
+# 从 package.json 安装依赖项
 npm install
 
-# Add a dependency
+# 添加依赖项
 npm install package-name
 
-# Add a development dependency
+# 添加开发依赖项
 npm install --save-dev package-name
 
-# Remove a package
+# 移除包
 npm uninstall package-name
 
-# Update dependencies
+# 更新依赖项
 npm update
 
-# Run scripts defined in package.json
+# 运行 package.json 中定义的脚本
 npm run dev
 npm run deploy
 npm run type-check
 ```
 
-### Essential Wrangler CLI Commands
+### 基本 Wrangler CLI 命令
 
-**CRITICAL: Use Wrangler CLI for all Cloudflare Workers development, testing, and deployment.**
+**关键：对所有 Cloudflare Workers 开发、测试和部署使用 Wrangler CLI。**
 
 ```bash
-# Authentication
-wrangler login          # Login to Cloudflare account
-wrangler logout         # Logout from Cloudflare
-wrangler whoami         # Check current user
+# 身份验证
+wrangler login          # 登录 Cloudflare 账户
+wrangler logout         # 从 Cloudflare 注销
+wrangler whoami         # 检查当前用户
 
-# Development & Testing
-wrangler dev           # Start local development server (default port 8787)
+# 开发与测试
+wrangler dev           # 启动本地开发服务器（默认端口 8787）
 
-# Deployment
-wrangler deploy        # Deploy Worker to Cloudflare
-wrangler deploy --dry-run  # Test deployment without actually deploying
+# 部署
+wrangler deploy        # 部署 Worker 到 Cloudflare
+wrangler deploy --dry-run  # 测试部署而不实际部署
 
-# Configuration & Types
-wrangler types         # Generate TypeScript types from Worker configuration
+# 配置与类型
+wrangler types         # 从 Worker 配置生成 TypeScript 类型
 ```
 
-## Project Architecture
+## 项目架构
 
-**IMPORTANT: This is a Cloudflare Workers MCP server with GitHub OAuth authentication for secure database access.**
+**重要：这是一个带有 GitHub OAuth 身份验证的 Cloudflare Workers MCP 服务器，用于安全的数据库访问。**
 
-### Current Project Structure
+### 当前项目结构
 
 ```
 /
-├── src/                          # TypeScript source code
-│   ├── index.ts                  # Main MCP server (standard)
-│   ├── index_sentry.ts          # Sentry-enabled MCP server
-│   ├── simple-math.ts           # Basic MCP example (no auth)
-│   ├── github-handler.ts        # GitHub OAuth flow implementation
-│   ├── database.ts              # PostgreSQL connection & utilities
-│   ├── utils.ts                 # OAuth helper functions
-│   ├── workers-oauth-utils.ts   # Cookie-based approval system
-│   └── tools/                   # Tool registration system
-│       └── register-tools.ts    # Centralized tool registration
-├── PRPs/                        # Product Requirement Prompts
+├── src/                          # TypeScript 源代码
+│   ├── index.ts                  # 主 MCP 服务器（标准）
+│   ├── index_sentry.ts          # 启用 Sentry 的 MCP 服务器
+│   ├── simple-math.ts           # 基础 MCP 示例（无身份验证）
+│   ├── github-handler.ts        # GitHub OAuth 流程实现
+│   ├── database.ts              # PostgreSQL 连接和实用程序
+│   ├── utils.ts                 # OAuth 辅助函数
+│   ├── workers-oauth-utils.ts   # 基于 Cookie 的批准系统
+│   └── tools/                   # 工具注册系统
+│       └── register-tools.ts    # 集中式工具注册
+├── PRPs/                        # 产品需求提示词
 │   ├── README.md
 │   └── templates/
 │       └── prp_mcp_base.md
-├── examples/                    # Example tool creation + registration - NEVER edit or import from this folder
-│   ├── database-tools.ts        # Example tools for a Postgres MCP server showing best practices for tool creation and registration
-│   └── database-tools-sentry.ts # Example tools for the Postgres MCP server but with the Sentry integration for production monitoring
-├── wrangler.jsonc              # Main Cloudflare Workers configuration
-├── wrangler-simple.jsonc       # Simple math example configuration
-├── package.json                # npm dependencies & scripts
-├── tsconfig.json               # TypeScript configuration
-├── worker-configuration.d.ts   # Generated Cloudflare types
-└── CLAUDE.md                   # This implementation guide
+├── examples/                    # 示例工具创建 + 注册 - 切勿编辑或从此文件夹导入
+│   ├── database-tools.ts        # Postgres MCP 服务器的示例工具，展示工具创建和注册的最佳实践
+│   └── database-tools-sentry.ts # Postgres MCP 服务器的相同工具，但包含用于生产监控的 Sentry 集成
+├── wrangler.jsonc              # 主 Cloudflare Workers 配置
+├── wrangler-simple.jsonc       # 简单数学示例配置
+├── package.json                # npm 依赖项和脚本
+├── tsconfig.json               # TypeScript 配置
+├── worker-configuration.d.ts   # 生成的 Cloudflare 类型
+└── CLAUDE.md                   # 本实施指南
 ```
 
-### Key File Purposes (ALWAYS ADD NEW FILES HERE)
+### 关键文件用途（始终在此添加新文件）
 
-**Main Implementation Files:**
+**主要实施文件：**
 
-- `src/index.ts` - Production MCP server with GitHub OAuth + PostgreSQL
-- `src/index_sentry.ts` - Same as above with Sentry monitoring integration
+- `src/index.ts` - 生产 MCP 服务器，包含 GitHub OAuth + PostgreSQL
+- `src/index_sentry.ts` - 同上，包含 Sentry 监控集成
 
-**Authentication & Security:**
+**身份验证与安全：**
 
-- `src/github-handler.ts` - Complete GitHub OAuth 2.0 flow
-- `src/workers-oauth-utils.ts` - HMAC-signed cookie approval system
-- `src/utils.ts` - OAuth token exchange and URL construction helpers
+- `src/github-handler.ts` - 完整的 GitHub OAuth 2.0 流程
+- `src/workers-oauth-utils.ts` - HMAC 签名 Cookie 批准系统
+- `src/utils.ts` - OAuth 令牌交换和 URL 构建辅助程序
 
-**Database Integration:**
+**数据库集成：**
 
-- `src/database.ts` - PostgreSQL connection pooling, SQL validation, security
+- `src/database.ts` - PostgreSQL 连接池、SQL 验证、安全
 
-**Tool Registration:**
+**工具注册：**
 
-- `src/tools/register-tools.ts` - Centralized tool registration system that imports and registers all tools
+- `src/tools/register-tools.ts` - 集中式工具注册系统，导入并注册所有工具
 
-**Configuration Files:**
+**配置文件：**
 
-- `wrangler.jsonc` - Main Worker config with Durable Objects, KV, AI bindings
-- `wrangler-simple.jsonc` - Simple example configuration
-- `tsconfig.json` - TypeScript compiler settings for Cloudflare Workers
+- `wrangler.jsonc` - 主 Worker 配置，包含 Durable Objects、KV、AI 绑定
+- `wrangler-simple.jsonc` - 简单示例配置
+- `tsconfig.json` - Cloudflare Workers 的 TypeScript 编译器设置
 
-## Development Commands
+## 开发命令
 
-### Core Workflow Commands
+### 核心工作流程命令
 
 ```bash
-# Setup & Dependencies
-npm install                  # Install all dependencies
-npm install --save-dev @types/package  # Add dev dependency with types
+# 设置和依赖项
+npm install                  # 安装所有依赖项
+npm install --save-dev @types/package  # 添加带有类型的开发依赖项
 
-# Development
-wrangler dev                # Start local development server
-npm run dev                 # Alternative via npm script
+# 开发
+wrangler dev                # 启动本地开发服务器
+npm run dev                 # 通过 npm 脚本的替代方式
 
-# Type Checking & Validation
-npm run type-check          # Run TypeScript compiler check
-wrangler types              # Generate Cloudflare Worker types
-npx tsc --noEmit           # Type check without compiling
+# 类型检查和验证
+npm run type-check          # 运行 TypeScript 编译器检查
+wrangler types              # 生成 Cloudflare Worker 类型
+npx tsc --noEmit           # 类型检查而不编译
 
-# Testing
-npx vitest                  # Run unit tests (if configured)
+# 测试
+npx vitest                  # 运行单元测试（如果配置）
 
-# Code Quality
-npx prettier --write .      # Format code
-npx eslint src/            # Lint TypeScript code
+# 代码质量
+npx prettier --write .      # 格式化代码
+npx eslint src/            # 检查 TypeScript 代码
 ```
 
-### Environment Configuration
+### 环境配置
 
-**Environment Variables Setup:**
+**环境变量设置：**
 
 ```bash
-# Create .dev.vars file for local development based on .dev.vars.example
+# 基于 .dev.vars.example 为本地开发创建 .dev.vars 文件
 cp .dev.vars.example .dev.vars
 
-# Production secrets (via Wrangler)
+# 生产环境密钥（通过 Wrangler）
 wrangler secret put GITHUB_CLIENT_ID
 wrangler secret put GITHUB_CLIENT_SECRET
 wrangler secret put COOKIE_ENCRYPTION_KEY
@@ -173,30 +173,30 @@ wrangler secret put DATABASE_URL
 wrangler secret put SENTRY_DSN
 ```
 
-## MCP Development Context
+## MCP 开发上下文
 
-**IMPORTANT: This project builds production-ready MCP servers using Node.js/TypeScript on Cloudflare Workers with GitHub OAuth authentication.**
+**重要：本项目使用 Node.js/TypeScript 在 Cloudflare Workers 上构建生产就绪的 MCP 服务器，包含 GitHub OAuth 身份验证。**
 
-### MCP Technology Stack
+### MCP 技术栈
 
-**Core Technologies:**
+**核心技术：**
 
-- **@modelcontextprotocol/sdk** - Official MCP TypeScript SDK
-- **agents/mcp** - Cloudflare Workers MCP agent framework
-- **workers-mcp** - MCP transport layer for Workers
-- **@cloudflare/workers-oauth-provider** - OAuth 2.1 server implementation
+- **@modelcontextprotocol/sdk** - 官方 MCP TypeScript SDK
+- **agents/mcp** - Cloudflare Workers MCP 代理框架
+- **workers-mcp** - Workers 的 MCP 传输层
+- **@cloudflare/workers-oauth-provider** - OAuth 2.1 服务器实现
 
-**Cloudflare Platform:**
+**Cloudflare 平台：**
 
-- **Cloudflare Workers** - Serverless runtime (V8 isolates)
-- **Durable Objects** - Stateful objects for MCP agent persistence
-- **KV Storage** - OAuth state and session management
+- **Cloudflare Workers** - 无服务器运行时（V8 隔离）
+- **Durable Objects** - 用于 MCP 代理持久性的有状态对象
+- **KV Storage** - OAuth 状态和会话管理
 
-### MCP Server Architecture
+### MCP 服务器架构
 
-This project implements MCP servers as Cloudflare Workers with three main patterns:
+本项目将 MCP 服务器实现为 Cloudflare Workers，具有三种主要模式：
 
-**1. Authenticated Database MCP Server (`src/index.ts`):**
+**1. 身份验证数据库 MCP 服务器（`src/index.ts`）：**
 
 ```typescript
 export class MyMCP extends McpAgent<Env, Record<string, never>, Props> {
@@ -205,19 +205,19 @@ export class MyMCP extends McpAgent<Env, Record<string, never>, Props> {
     version: "1.0.0",
   });
 
-  // MCP Tools available based on user permissions
-  // - listTables (all users)
-  // - queryDatabase (all users, read-only)
-  // - executeDatabase (privileged users only)
+  // 基于用户权限可用的 MCP 工具
+  // - listTables（所有用户）
+  // - queryDatabase（所有用户，只读）
+  // - executeDatabase（仅特权用户）
 }
 ```
 
-**2. Monitored MCP Server (`src/index_sentry.ts`):**
+**2. 监控的 MCP 服务器（`src/index_sentry.ts`）：**
 
-- Same functionality as above with Sentry instrumentation
-- Distributed tracing for MCP tool calls
-- Error tracking with event IDs
-- Performance monitoring
+- 与上述相同的功能，但包含 Sentry 插装
+- MCP 工具调用的分布式追踪
+- 带有事件 ID 的错误跟踪
+- 性能监控
 
 ### MCP Development Commands
 
@@ -776,20 +776,20 @@ catch (error) {
 - **Test both authentication and permission scenarios**
 - **Test input validation with invalid data**
 
-## Important Notes
+## 重要说明
 
-### What NOT to do
+### 不应做什么
 
-- **NEVER** commit secrets or environment variables to the repository
-- **NEVER** build complex solutions when simple ones will work
-- **NEVER** skip input validation with Zod schemas
+- **永远不要**将密钥或环境变量提交到仓库
+- **永远不要**在简单解决方案可行时构建复杂方案
+- **永远不要**跳过使用 Zod 模式进行输入验证
 
-### What TO do
+### 应该做什么
 
-- **ALWAYS** use TypeScript strict mode and proper typing
-- **ALWAYS** validate inputs with Zod schemas
-- **ALWAYS** follow the core principles (KISS, YAGNI, etc.)
-- **ALWAYS** use Wrangler CLI for all development and deployment
+- **始终**使用 TypeScript 严格模式和适当的类型
+- **始终**使用 Zod 模式验证输入
+- **始终**遵循核心原则（KISS、YAGNI 等）
+- **始终**对所有开发和部署使用 Wrangler CLI
 
 ## Git Workflow
 

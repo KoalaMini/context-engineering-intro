@@ -1,226 +1,226 @@
-# 🏭 AI Agent Factory with Claude Code Subagents
+# 🏭 基于 Claude Code 子代理的 AI Agent 工厂
 
-A powerful yet simple orchestration framework that leverages Claude Code's subagent capabilities to autonomously build AI agents using Pydantic AI. This system transforms even basic requirements into fully-functional, tested, and documented AI agents through a coordinated workflow of specialized subagents. This can achieve in minutes what traditionally took hours or days of development.
+一个强大而简单的编排框架，利用 Claude Code 的子代理功能，通过 Pydantic AI 自动构建 AI Agent。该系统通过协调专门子代理的工作流程，将基本需求转化为功能完整、经过测试并具备文档的 AI Agent。这可以在几分钟内完成传统上需要数小时甚至数天的开发工作。
 
-> **Full Example**: For a complete, runnable AI agent built with this framework, see the [Hybrid Search RAG Agent](agents/rag_agent) which includes full setup instructions and documentation.
+> **完整示例**：有关使用此框架构建的完整、可运行的 AI Agent，请参见 [Hybrid Search RAG Agent](agents/rag_agent)，其中包含完整的设置说明和文档。
 
-## 🚦 Getting Started
+## 🚦 快速开始
 
-1. **Request an agent**: Open Claude Code in this directory and ask for an AI Agent (see examples below, your prompt can be simple)
-2. **Answer clarifications**: Provide 2-3 quick answers about your needs
-3. **Watch the magic**: Subagents work in parallel to build your agent in a new folder in `agents/`
-4. **Receive your agent**: Complete with tests, docs, and setup instructions
+1. **请求一个 Agent**：在此目录中打开 Claude Code 并请求构建一个 AI Agent（参见以下示例，您的提示可以很简单）
+2. **回答澄清问题**：提供 2-3 个关于您需求的快速回答
+3. **观看魔法发生**：子代理并行工作，在 `agents/` 的新文件夹中构建您的 Agent
+4. **接收您的 Agent**：包含测试、文档和设置说明的完整 Agent
 
-## 🎯 Why Subagents?
+## 🎯 为什么使用子代理？
 
-Claude Code subagents have been all the rage, and for good reason. With subagents we get:
+Claude Code 的子代理一直备受青睐，这是有充分理由的。使用子代理，我们可以获得：
 
-### **Parallel Execution & Scalability**
-- Run many specialized agents simultaneously, dramatically reducing development time
-- Each subagent operates independently with its own context window
-- Orchestrate complex workflows without context pollution or token limitations
+### **并行执行与可扩展性**
+- 同时运行多个专门化的代理，显著缩短开发时间
+- 每个子代理独立运行，拥有自己的上下文窗口
+- 编排复杂的工作流程，避免上下文污染或令牌限制
 
-### **Specialized System Prompts**
-- Each subagent has a focused, task-specific prompt optimized for its role
-- Prevents prompt dilution and maintains specialized expertise across tasks
-- Enables deep domain knowledge without compromising general capabilities
+### **专门的系统提示词**
+- 每个子代理都有针对其角色优化的、专注于任务的提示词
+- 防止提示词稀释，跨任务保持专业专长
+- 在保持通用能力的同时实现深入的领域知识
 
-### **Modular Architecture**
-- Cleanly separated concerns with independent configuration and tools
-- Reusable components that can be versioned and shared across projects
-- Easy to extend, modify, or replace individual subagents without affecting others
+### **模块化架构**
+- 通过独立的配置和工具清晰分离关注点
+- 可在项目中版本控制和共享的可复用组件
+- 易于扩展、修改或替换单个子代理，而不影响其他部分
 
-## 🏗️ Subagent Workflow Architecture
+## 🏗️ 子代理工作流程架构
 
 ```
 ┌─────────────────┐
-│  User Request   │
+│  用户请求       │
 └────────┬────────┘
          ▼
 ┌─────────────────────┐
-│ Phase 0: Clarify    │
+│ 阶段 0：澄清需求    │
 └────────┬────────────┘
          ▼
 ┌─────────────────────┐
-│ Phase 1: Planner    │
+│ 阶段 1：规划器      │
 └────────┬────────────┘
          ▼
 ┌─────────────────────────────────────┐
-│     Phase 2: Parallel Development   │
+│     阶段 2：并行开发                │
 │  ┌─────────────┬─────────────┬──────┴───────┐
-│  │   Prompt    │    Tool     │  Dependency  │
-│  │  Engineer   │ Integrator  │   Manager    │
+│  │   提示词    │    工具     │   依赖项     │
+│  │   工程师    │   集成器    │   管理器     │
 │  └─────────────┴─────────────┴──────────────┘
 └────────┬────────────────────────────┘
          ▼
 ┌─────────────────────┐
-│ Phase 3: Implement  │
+│ 阶段 3：实施        │
 └────────┬────────────┘
          ▼
 ┌─────────────────────┐
-│ Phase 4: Validator  │
+│ 阶段 4：验证器      │
 └────────┬────────────┘
          ▼
 ┌─────────────────────┐
-│ Phase 5: Delivery   │
+│ 阶段 5：交付        │
 └─────────────────────┘
 ```
 
-### Workflow Phases for the AI Agent Factory
+### AI Agent 工厂的工作流程阶段
 
-1. **Phase 0: Clarification** - Main agent asks targeted questions to understand requirements
-2. **Phase 1: Requirements Documentation** - Planner subagent creates comprehensive specifications
-3. **Phase 2: Parallel Component Development** - Three specialized subagents work simultaneously:
-   - **Prompt Engineer**: Designs optimal system prompts
-   - **Tool Integrator**: Plans tool implementations and API integrations
-   - **Dependency Manager**: Configures environment and dependencies
-4. **Phase 3: Implementation** - Main agent builds the complete agent using specifications
-5. **Phase 4: Validation** - Validator subagent creates tests and verifies functionality
-6. **Phase 5: Delivery** - Documentation and final packaging
+1. **阶段 0：需求澄清** - 主代理提出针对性问题以理解需求
+2. **阶段 1：需求文档化** - 规划器子代理创建全面的规范文档
+3. **阶段 2：并行组件开发** - 三个专门化子代理同时工作：
+   - **提示词工程师**：设计最优系统提示词
+   - **工具集成器**：规划工具实现和 API 集成
+   - **依赖项管理器**：配置环境和依赖项
+4. **阶段 3：实施** - 主代理使用规范构建完整 Agent
+5. **阶段 4：验证** - 验证器子代理创建测试并验证功能
+6. **阶段 5：交付** - 文档和最终打包
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 .
-├── CLAUDE.md                    # Central orchestration rules and workflow
-├── agents/                      # Generated AI agents
-│   ├── rag_agent/               # Example: Complete RAG agent implementation
-│   └── your_agent_here/         # Whatever agent you create with the factory will go here
-├── examples/                    # Pydantic AI patterns and references
-│   ├── main_agent_reference/    # Reference implementation patterns
-│   └── rag_pipeline/            # RAG infrastructure components
-│   CLAUDE.md                    # The global rules that instruct Claude Code on the AI Agent Factory workflow
-└── README.md                    # This file
+├── CLAUDE.md                    # 中央编排规则和工作流程
+├── agents/                      # 生成的 AI Agent
+│   ├── rag_agent/               # 示例：完整的 RAG Agent 实现
+│   └── your_agent_here/         # 您使用工厂创建的任何 Agent 将放在这里
+├── examples/                    # Pydantic AI 模式和参考
+│   ├── main_agent_reference/    # 参考实现模式
+│   └── rag_pipeline/            # RAG 基础设施组件
+│   CLAUDE.md                    # 指示 Claude Code 的 AI Agent 工厂工作流程的全局规则
+└── README.md                    # 本文件
 ```
 
-## 🤖 The Subagents
+## 🤖 子代理介绍
 
-### **pydantic-ai-planner**
-Creates minimal, focused requirements documents (INITIAL.md) with MVP mindset. Analyzes user needs and produces clear specifications for agent development.
+### **pydantic-ai-planner**（Pydantic AI 规划器）
+以 MVP（最小可行产品）思维创建最小化、聚焦的需求文档（INITIAL.md）。分析用户需求并生成清晰的 Agent 开发规范。
 
-### **pydantic-ai-prompt-engineer**
-Designs concise system prompts (100-300 words) that define agent behavior. Specializes in creating clear, effective prompts for Pydantic AI agents.
+### **pydantic-ai-prompt-engineer**（Pydantic AI 提示词工程师）
+设计简洁的系统提示词（100-300 字）来定义 Agent 行为。专门为 Pydantic AI Agent 创建清晰有效的提示词。
 
-### **pydantic-ai-tool-integrator**
-Plans tool specifications focusing on 2-3 essential functions. Defines tool parameters, error handling, and integration patterns.
+### **pydantic-ai-tool-integrator**（Pydantic AI 工具集成器）
+规划工具规范，专注于 2-3 个核心功能。定义工具参数、错误处理和集成模式。
 
-### **pydantic-ai-dependency-manager**
-Configures minimal dependencies and environment variables. Sets up model providers, database connections, and agent initialization.
+### **pydantic-ai-dependency-manager**（Pydantic AI 依赖项管理器）
+配置最小化的依赖项和环境变量。设置模型提供者、数据库连接和 Agent 初始化。
 
-### **pydantic-ai-validator**
-Creates comprehensive test suites using TestModel and FunctionModel. Validates requirements, tests functionality, and ensures production readiness.
+### **pydantic-ai-validator**（Pydantic AI 验证器）
+使用 TestModel 和 FunctionModel 创建全面的测试套件。验证需求、测试功能并确保生产就绪。
 
-## 🎨 CLAUDE.md - The Orchestration Engine
+## 🎨 CLAUDE.md - 编排引擎
 
-The `CLAUDE.md` file is the heart of the system, containing:
+`CLAUDE.md` 文件是系统的核心，包含：
 
-- **Workflow triggers**: Patterns that activate the agent factory
-- **Phase definitions**: Detailed instructions for each development phase
-- **Subagent prompts**: Specialized instructions for each subagent
-- **Quality gates**: Validation criteria for each phase
-- **Integration rules**: How components work together
+- **工作流程触发器**：激活 Agent 工厂的模式
+- **阶段定义**：每个开发阶段的详细说明
+- **子代理提示词**：每个子代理的专业化指令
+- **质量门**：每个阶段的验证标准
+- **集成规则**：组件如何协同工作
 
-Key features:
-- Automatic workflow recognition from user requests
-- Parallel subagent invocation for optimal performance
-- Archon integration for project management (optional)
-- Comprehensive error handling and recovery
+关键特性：
+- 从用户请求自动识别工作流程
+- 并行调用子代理以获得最佳性能
+- 与 Archon 集成的项目管理（可选）
+- 全面的错误处理和恢复
 
-## 🚀 Example Prompts
+## 🚀 示例提示词
 
-### Simple Agents
+### 简单 Agent
 ```
-"Build an AI agent that can search the web"
-"Create an agent for summarizing documents"
-"I need an assistant that can query databases"
-```
-
-### Complex Agents
-```
-"Build a customer support agent that integrates with Slack and searches our knowledge base"
-"Create a data analysis agent that can query PostgreSQL and generate visualizations"
-"Implement a content generation agent with brand voice customization and SEO optimization"
+"构建一个能够搜索网页的 AI Agent"
+"创建一个用于文档总结的 Agent"
+"我需要一个能够查询数据库的助手"
 ```
 
-### Domain-Specific Agents
+### 复杂 Agent
 ```
-"Build a financial analysis agent that can process earnings reports"
-"Create a code review agent that follows our team's style guide"
-"Implement a research agent that can search academic papers and summarize findings"
+"构建一个与 Slack 集成并能搜索我们知识库的客户支持 Agent"
+"创建一个能够查询 PostgreSQL 并生成可视化的数据分析 Agent"
+"实现一个具有品牌声音定制和 SEO 优化的内容生成 Agent"
 ```
 
-## 🔗 Optional Archon Integration
+### 领域特定 Agent
+```
+"构建一个能够处理收益报告的财务分析 Agent"
+"创建一个遵循我们团队风格指南的代码审查 Agent"
+"实现一个能够搜索学术论文并总结研究结果的研究 Agent"
+```
 
-When [Archon](https://archon.diy) is available through MCP, the system provides enhanced project management:
+## 🔗 可选的 Archon 集成
 
-- **Automatic project creation** with task tracking
-- **Status updates** as each phase progresses
-- **RAG-powered research** during implementation
-- **Persistent project history** for iteration and improvement
+当通过 MCP 获得 [Archon](https://archon.diy) 时，系统提供增强的项目管理：
 
-The Archon integration is optional—the system works perfectly without it, using local TodoWrite for task tracking.
+- **自动创建项目**，包含任务追踪
+- **状态更新**，随着每个阶段的进展
+- **实施过程中的 RAG 驱动研究**
+- **持久化的项目历史**，用于迭代和改进
 
-## 💡 Key Benefits
+Archon 集成是可选的——系统在没有它的情况下也能完美工作，使用本地 TodoWrite 进行任务跟踪。
 
-### **Speed**
-- Complete agent in 10-15 minutes vs hours of manual development
-- Parallel processing reduces sequential bottlenecks
-- Automated testing and validation included
+## 💡 关键优势
 
-### **Quality**
-- Consistent architecture following best practices
-- Comprehensive testing with 80%+ coverage
-- Production-ready with error handling and logging
+### **速度**
+- 10-15 分钟完成完整 Agent，而手动开发需要数小时
+- 并行处理减少顺序瓶颈
+- 包含自动化测试和验证
 
-### **Flexibility**
-- Works with any LLM provider (OpenAI, Anthropic, Gemini, Ollama)
-- Supports various databases (PostgreSQL, SQLite, Redis)
-- Extensible for custom requirements
+### **质量**
+- 遵循最佳实践的一致架构
+- 覆盖率 80% 以上的全面测试
+- 生产就绪，包含错误处理和日志记录
 
-### **Maintainability**
-- Clean separation of concerns
-- Well-documented code and APIs
-- Reusable components and patterns
+### **灵活性**
+- 可与任何 LLM 提供商配合使用（OpenAI、Anthropic、Gemini、Ollama）
+- 支持多种数据库（PostgreSQL、SQLite、Redis）
+- 可扩展以满足定制需求
 
-## 📚 Pydantic AI Integration
+### **可维护性**
+- 清晰的关注点分离
+- 文档完善的代码和 API
+- 可复用的组件和模式
 
-All agents are built using [Pydantic AI](https://ai.pydantic.dev/), providing:
+## 📚 Pydantic AI 集成
 
-- **Type Safety**: Full type hints and runtime validation
-- **Structured Outputs**: Reliable, schema-validated responses
-- **Dependency Injection**: Clean separation of concerns
-- **Testing Support**: TestModel and FunctionModel for comprehensive testing
-- **Multi-Provider**: Support for OpenAI, Anthropic, Gemini, and more
+所有 Agent 均使用 [Pydantic AI](https://ai.pydantic.dev/) 构建，提供：
 
-## 🛠️ Components Explained
+- **类型安全**：完整的类型提示和运行时验证
+- **结构化输出**：可靠、经过模式验证的响应
+- **依赖注入**：清晰的关注点分离
+- **测试支持**：用于全面测试的 TestModel 和 FunctionModel
+- **多提供商支持**：支持 OpenAI、Anthropic、Gemini 等
 
-### Planning Documents
-Each agent includes four planning documents:
-- `INITIAL.md` - Requirements and specifications
-- `prompts.md` - System prompt design
-- `tools.md` - Tool specifications
-- `dependencies.md` - Configuration and dependencies
+## 🛠️ 组件详解
 
-### Implementation Files
-- `agent.py` - Main agent logic
-- `tools.py` - Tool implementations
-- `settings.py` - Environment configuration
-- `providers.py` - LLM providers
-- `dependencies.py` - Dependency injection
-- `cli.py` - Command-line interface
+### 规划文档
+每个 Agent 包含四个规划文档：
+- `INITIAL.md` - 需求和规范
+- `prompts.md` - 系统提示词设计
+- `tools.md` - 工具规范
+- `dependencies.md` - 配置和依赖项
 
-### Testing & Validation
-- Comprehensive test suite with pytest
-- TestModel for development testing
-- FunctionModel for behavior validation
-- Integration tests for end-to-end verification
+### 实现文件
+- `agent.py` - 主 Agent 逻辑
+- `tools.py` - 工具实现
+- `settings.py` - 环境配置
+- `providers.py` - LLM 提供者
+- `dependencies.py` - 依赖注入
+- `cli.py` - 命令行界面
 
-The system handles everything else from requirements analysis to implementation, testing, and documentation.
+### 测试与验证
+- 使用 pytest 的全面测试套件
+- 用于开发测试的 TestModel
+- 用于行为验证的 FunctionModel
+- 端到端验证的集成测试
 
-## 🔮 Future Enhancements
+系统处理从需求分析到实现、测试和文档的所有其他工作。
 
-- Additional specialized subagents for specific domains
-- Enhanced pattern library for common use cases
-- Automated deployment pipeline generation
-- Cross-agent communication protocols
-- Real-time collaboration features
+## 🔮 未来增强
+
+- 针对特定领域的额外专门化子代理
+- 常见用例的增强模式库
+- 自动化部署流水线生成
+- 跨 Agent 通信协议
+- 实时协作功能
