@@ -1,40 +1,40 @@
-# Execute BASE PRP
+# 执行基础 PRP
 
-Implement a feature using using the PRP file.
+使用 PRP 文件实施功能。
 
-## PRP File: $ARGUMENTS
+## PRP 文件：$ARGUMENTS
 
-## Execution Process
+## 执行流程
 
-1. **Load PRP**
-   - Read the specified PRP file
-   - Understand all context and requirements
-   - Follow all instructions in the PRP and extend the research if needed
-   - Ensure you have all needed context to implement the PRP fully
-   - Do more web searches and codebase exploration as needed
+1. **加载 PRP**
+   - 读取指定的 PRP 文件
+   - 理解所有上下文和需求
+   - 遵循 PRP 中的所有指令，并在需要时扩展研究
+   - 确保你拥有完全实施 PRP 所需的所有上下文
+   - 根据需要进行更多网络搜索和代码库探索
 
-2. **ULTRATHINK**
-   - Think hard before you execute the plan. Create a comprehensive plan addressing all requirements.
-   - Break down complex tasks into smaller, manageable steps using your todos tools.
-   - Use the TodoWrite tool to create and track your implementation plan.
-   - Identify implementation patterns from existing code to follow.
+2. **深度思考（ULTRATHINK）**
+   - 在执行计划之前仔细思考。创建一个解决所有需求的全面计划。
+   - 使用你的 todos 工具将复杂任务分解为更小、可管理的步骤。
+   - 使用 TodoWrite 工具创建和跟踪你的实施计划。
+   - 识别现有代码中要遵循的实施模式。
 
-3. **Execute the plan**
-   - Execute the PRP
-   - Implement all the code
+3. **执行计划**
+   - 执行 PRP
+   - 实施所有代码
 
-4. **Validate**
-   - Run each validation command
-   - Fix any failures
-   - Re-run until all pass
+4. **验证**
+   - 运行每个验证命令
+   - 修复任何失败
+   - 重新运行直到全部通过
 
-5. **Complete**
-   - Ensure all checklist items done
-   - Run final validation suite
-   - Report completion status
-   - Read the PRP again to ensure you have implemented everything
+5. **完成**
+   - 确保所有检查清单项目完成
+   - 运行最终验证套件
+   - 报告完成状态
+   - 再次阅读 PRP 以确保你已经实施了一切
 
-6. **Reference the PRP**
-   - You can always reference the PRP again if needed
+6. **引用 PRP**
+   - 如果需要，你始终可以再次引用 PRP
 
-Note: If validation fails, use error patterns in PRP to fix and retry.
+注意：如果验证失败，使用 PRP 中的错误模式来修复和重试。

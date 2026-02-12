@@ -1,14 +1,14 @@
-Please analyze and fix the GitHub issue: $ARGUMENTS.
+请分析和修复 GitHub 问题：$ARGUMENTS。
 
-Follow these steps:
+遵循以下步骤：
 
-1. Use `gh issue view` to get the issue details
-2. Understand the problem described in the issue
-3. Search the codebase for relevant files
-4. Implement the necessary changes to fix the issue
-5. Write and run tests to verify the fix
-6. Ensure code passes linting and type checking
-7. Create a descriptive commit message
-8. Push and create a PR
+1. 使用 `gh issue view` 获取问题详细信息
+2. 理解问题中描述的问题
+3. 搜索代码库中的相关文件
+4. 实施修复该问题所需的更改
+5. 编写并运行测试以验证修复
+6. 确保代码通过 linting 和类型检查
+7. 创建描述性的提交消息
+8. 推送并创建 PR
 
-Remember to use the GitHub CLI (`gh`) for all GitHub-related tasks.
+记得对所有 GitHub 相关任务使用 GitHub CLI (`gh`)。

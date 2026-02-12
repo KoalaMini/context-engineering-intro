@@ -1,16 +1,16 @@
-# Prime Context for Claude Code
+# 为 Claude Code 准备上下文
 
-Use the command `tree` to get an understanding of the project structure.
+使用 `tree` 命令了解项目结构。
 
-Start with reading the CLAUDE.md file if it exists to get an understanding of the project.
+从阅读 CLAUDE.md 文件开始（如果存在），以了解项目。
 
-Read the README.md file to get an understanding of the project.
+阅读 README.md 文件以了解项目。
 
-Read key files in the src/ or root directory
+阅读 src/ 或根目录中的关键文件
 
-Explain back to me:
-- Project structure
-- Project purpose and goals
-- Key files and their purposes
-- Any important dependencies
-- Any important configuration files
+向我解释：
+- 项目结构
+- 项目目的和目标
+- 关键文件及其用途
+- 任何重要的依赖项
+- 任何重要的配置文件

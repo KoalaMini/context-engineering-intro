@@ -1,45 +1,45 @@
-# Claude Code Hooks Examples
+# Claude Code Hooks 示例
 
-This directory contains example hooks for Claude Code that demonstrate how to add deterministic behavior to your AI coding workflow.
+此目录包含 Claude Code 的示例 hooks，展示如何为你的 AI 编码工作流添加确定性行为。
 
-## What are Hooks?
+## 什么是 Hooks？
 
-Hooks are user-defined shell commands that execute at specific points in Claude Code's lifecycle. They provide control over Claude's behavior, ensuring certain actions always happen rather than relying on the AI to choose to run them.
+Hooks 是在 Claude Code 生命周期的特定点执行的用户定义 shell 命令。它们提供对 Claude 行为的控制，确保某些操作始终发生，而不是依赖 AI 选择运行它们。
 
-## Files in this Directory
+## 此目录中的文件
 
-1. **format-after-edit.sh** - A PostToolUse hook that automatically formats code after file edits
-2. **example-hook-config.json** - Example configuration showing how to set up various hooks
+1. **format-after-edit.sh** - 一个 PostToolUse hook，在文件编辑后自动格式化代码
+2. **example-hook-config.json** - 示例配置，展示如何设置各种 hooks
 
-## How to Use These Hooks
+## 如何使用这些 Hooks
 
-### Option 1: Copy to Your Settings File
+### 选项 1：复制到你的设置文件
 
-Copy the hooks configuration from `example-hook-config.json` to your Claude Code settings:
+从 `example-hook-config.json` 复制 hooks 配置到你的 Claude Code 设置：
 
-**Project-specific** (`.claude/settings.json`):
+**项目特定**（`.claude/settings.json`）：
 ```bash
-# Create settings file if it doesn't exist
+# 如果设置文件不存在则创建
 touch .claude/settings.json
 
-# Add hooks configuration from example-hook-config.json
+# 从 example-hook-config.json 添加 hooks 配置
 ```
 
-**User-wide** (`~/.claude/settings.json`):
+**用户级别**（`~/.claude/settings.json`）：
 ```bash
-# Apply hooks to all Claude Code sessions
+# 将 hooks 应用于所有 Claude Code 会话
 cp example-hook-config.json ~/.claude/settings.json
 ```
 
-### Option 2: Use Individual Hooks
+### 选项 2：使用单个 Hooks
 
-1. Copy the hook script to your project:
+1. 将 hook 脚本复制到你的项目：
 ```bash
 cp format-after-edit.sh /your/project/.claude/hooks/
 chmod +x /your/project/.claude/hooks/format-after-edit.sh
 ```
 
-2. Add to your settings.json:
+2. 添加到你的 settings.json：
 ```json
 {
   "hooks": {
@@ -58,52 +58,52 @@ chmod +x /your/project/.claude/hooks/format-after-edit.sh
 }
 ```
 
-## Available Hook Events
+## 可用的 Hook 事件
 
-- **PreToolUse**: Before tool execution (can block tools)
-- **PostToolUse**: After successful tool completion
-- **UserPromptSubmit**: When user submits a prompt
-- **SubagentStop**: When a subagent completes
-- **Stop**: When main agent finishes responding
-- **Notification**: During system notifications
-- **PreCompact**: Before context compaction
-- **SessionStart**: At session initialization
+- **PreToolUse**：工具执行之前（可以阻止工具）
+- **PostToolUse**：成功工具完成之后
+- **UserPromptSubmit**：用户提交提示时
+- **SubagentStop**：subagent 完成时
+- **Stop**：主 agent 完成响应时
+- **Notification**：系统通知期间
+- **PreCompact**：上下文压缩之前
+- **SessionStart**：会话初始化时
 
-## Creating Your Own Hooks
+## 创建你自己的 Hooks
 
-1. Write a shell script that:
-   - Reads JSON input from stdin
-   - Processes the input
-   - Returns JSON output (empty `{}` for success)
-   - Can return `{"action": "block", "message": "reason"}` to block operations
+1. 编写一个 shell 脚本，用于：
+   - 从 stdin 读取 JSON 输入
+   - 处理输入
+   - 返回 JSON 输出（空 `{}` 表示成功）
+   - 可以返回 `{"action": "block", "message": "reason"}` 来阻止操作
 
-2. Make it executable:
+2. 使其可执行：
 ```bash
 chmod +x your-hook.sh
 ```
 
-3. Add to settings.json with appropriate matcher and event
+3. 使用适当的匹配器和事件添加到 settings.json
 
-## Security Considerations
+## 安全性考虑
 
-- Hooks execute arbitrary shell commands
-- Always validate and sanitize inputs
-- Use full paths to avoid PATH manipulation
-- Be careful with file operations
-- Test hooks thoroughly before deployment
+- Hooks 执行任意 shell 命令
+- 始终验证和清理输入
+- 使用完整路径以避免 PATH 操作
+- 对文件操作要小心
+- 在部署之前彻底测试 hooks
 
-## Debugging Hooks
+## 调试 Hooks
 
-Run Claude Code with debug flag to see hook execution:
+使用调试标志运行 Claude Code 以查看 hook 执行：
 ```bash
 claude --debug
 ```
 
-This will show:
-- Which hooks are triggered
-- Input/output for each hook
-- Any errors or issues
+这将显示：
+- 触发哪些 hooks
+- 每个 hook 的输入/输出
+- 任何错误或问题
 
-## Integration with Subagents
+## 与 Subagents 集成
 
-The example configuration includes a hook that integrates with the validation-gates subagent, demonstrating how hooks and subagents can work together for a more robust development workflow.
+示例配置包括一个与 validation-gates subagent 集成的 hook，展示了 hooks 和 subagents 如何协同工作以实现更强大的开发工作流。
