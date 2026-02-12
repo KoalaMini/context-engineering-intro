@@ -1,38 +1,38 @@
 # CLAUDE.md
 
-This file provides comprehensive guidance to Claude Code when working with Python code in this repository.
+此文件为 Claude Code 在此仓库中处理 Python 代码时提供全面指导。
 
-## Core Development Philosophy
+## 核心开发理念
 
-### KISS (Keep It Simple, Stupid)
+### KISS（Keep It Simple, Stupid，保持简单）
 
-Simplicity should be a key goal in design. Choose straightforward solutions over complex ones whenever possible. Simple solutions are easier to understand, maintain, and debug.
+简洁性应该是设计的关键目标。在可能的情况下，始终选择简单直接的方案而非复杂的方案。简单的解决方案更易于理解、维护和调试。
 
-### YAGNI (You Aren't Gonna Need It)
+### YAGNI（You Aren't Gonna Need It，你不会需要它）
 
-Avoid building functionality on speculation. Implement features only when they are needed, not when you anticipate they might be useful in the future.
+避免基于推测来构建功能。只在真正需要时才实现功能，而不是因为未来可能有用就提前实现。
 
-### Design Principles
+### 设计原则
 
-- **Dependency Inversion**: High-level modules should not depend on low-level modules. Both should depend on abstractions.
-- **Open/Closed Principle**: Software entities should be open for extension but closed for modification.
-- **Single Responsibility**: Each function, class, and module should have one clear purpose.
-- **Fail Fast**: Check for potential errors early and raise exceptions immediately when issues occur.
+- **依赖倒置原则**：高层模块不应依赖低层模块。两者都应依赖抽象。
+- **开闭原则**：软件实体应该对扩展开放，对修改关闭。
+- **单一职责原则**：每个函数、类和模块都应有一个明确的单一目的。
+- **快速失败原则**：及早检查潜在错误，问题发生时立即抛出异常。
 
-## 🧱 Code Structure & Modularity
+## 🧱 代码结构与模块化
 
-### File and Function Limits
+### 文件和函数限制
 
-- **Never create a file longer than 500 lines of code**. If approaching this limit, refactor by splitting into modules.
-- **Functions should be under 50 lines** with a single, clear responsibility.
-- **Classes should be under 100 lines** and represent a single concept or entity.
-- **Organize code into clearly separated modules**, grouped by feature or responsibility.
-- **Line lenght should be max 100 characters** ruff rule in pyproject.toml
-- **Use venv_linux** (the virtual environment) whenever executing Python commands, including for unit tests.
+- **永远不要创建超过 500 行代码的文件**。如果接近此限制，通过拆分为模块进行重构。
+- **函数应小于 50 行**，具有单一的清晰职责。
+- **类应小于 100 行**，代表单一概念或实体。
+- **将代码组织为清晰分离的模块**，按功能或职责分组。
+- **行长度应最大 100 字符**，在 pyproject.toml 中设置 ruff 规则。
+- **执行 Python 命令时使用 venv_linux**（虚拟环境），包括单元测试。
 
-### Project Architecture
+### 项目架构
 
-Follow strict vertical slice architecture with tests living next to the code they test:
+遵循严格的垂直切片架构，测试与被测代码并列：
 
 ```
 src/project/
@@ -42,7 +42,7 @@ src/project/
         test_main.py
     conftest.py
 
-    # Core modules
+    # 核心模块
     database/
         __init__.py
         connection.py
@@ -59,7 +59,7 @@ src/project/
             test_authentication.py
             test_authorization.py
 
-    # Feature slices
+    # 功能切片
     features/
         user_management/
             __init__.py
@@ -78,84 +78,84 @@ src/project/
                 test_gateway.py
 ```
 
-## 🛠️ Development Environment
+## 🛠️ 开发环境
 
-### UV Package Management
+### UV 包管理
 
-This project uses UV for blazing-fast Python package and environment management.
+此项目使用 UV 实现极速的 Python 包和环境管理。
 
 ```bash
-# Install UV (if not already installed)
+# 安装 UV（如果尚未安装）
 curl -LsSf https://astral.sh/uv/install.sh | sh
 
-# Create virtual environment
+# 创建虚拟环境
 uv venv
 
-# Sync dependencies
+# 同步依赖
 uv sync
 
-# Add a package ***NEVER UPDATE A DEPENDENCY DIRECTLY IN PYPROJECT.toml***
-# ALWAYS USE UV ADD
+# 添加一个包 ***绝不要直接在 PYPROJECT.toml 中更新依赖***
+# 始终使用 UV ADD
 uv add requests
 
-# Add development dependency
+# 添加开发依赖
 uv add --dev pytest ruff mypy
 
-# Remove a package
+# 移除一个包
 uv remove requests
 
-# Run commands in the environment
+# 在环境中运行命令
 uv run python script.py
 uv run pytest
 uv run ruff check .
 
-# Install specific Python version
+# 安装特定 Python 版本
 uv python install 3.12
 ```
 
-### Development Commands
+### 开发命令
 
 ```bash
-# Run all tests
+# 运行所有测试
 uv run pytest
 
-# Run specific tests with verbose output
+# 以详细输出运行特定测试
 uv run pytest tests/test_module.py -v
 
-# Run tests with coverage
+# 运行测试并生成覆盖率报告
 uv run pytest --cov=src --cov-report=html
 
-# Format code
+# 格式化代码
 uv run ruff format .
 
-# Check linting
+# 检查代码规范
 uv run ruff check .
 
-# Fix linting issues automatically
+# 自动修复代码规范问题
 uv run ruff check --fix .
 
-# Type checking
+# 类型检查
 uv run mypy src/
 
-# Run pre-commit hooks
+# 运行 pre-commit hooks
 uv run pre-commit run --all-files
 ```
 
-## 📋 Style & Conventions
+## 📋 风格与约定
 
-### Python Style Guide
+### Python 风格指南
 
-- **Follow PEP8** with these specific choices:
-  - Line length: 100 characters (set by Ruff in pyproject.toml)
-  - Use double quotes for strings
-  - Use trailing commas in multi-line structures
-- **Always use type hints** for function signatures and class attributes
-- **Format with `ruff format`** (faster alternative to Black)
-- **Use `pydantic` v2** for data validation and settings management
+- **遵循 PEP8**，采用以下特定选择：
+  - 行长度：100 字符（由 Ruff 在 pyproject.toml 中设置）
+  - 字符串使用双引号
+  - 多行结构中使用尾随逗号
+- **函数签名和类属性始终使用类型提示**
+- **使用 `ruff format` 格式化**（比 Black 更快的替代方案）
+- **使用 `pydantic` v2 进行数据验证和设置管理**
 
-### Docstring Standards
+### Docstring 标准
 
-Use Google-style docstrings for all public functions, classes, and modules:
+所有公共函数、类和模块使用 Google 风格的 docstring：
 
 ```python
 def calculate_discount(
@@ -164,19 +164,19 @@ def calculate_discount(
     min_amount: Decimal = Decimal("0.01")
 ) -> Decimal:
     """
-    Calculate the discounted price for a product.
+    计算产品的折扣价格。
 
     Args:
-        price: Original price of the product
-        discount_percent: Discount percentage (0-100)
-        min_amount: Minimum allowed final price
+        price: 产品原价
+        discount_percent: 折扣百分比（0-100）
+        min_amount: 允许的最低最终价格
 
     Returns:
-        Final price after applying discount
+        应用折扣后的最终价格
 
     Raises:
-        ValueError: If discount_percent is not between 0 and 100
-        ValueError: If final price would be below min_amount
+        ValueError: 当 discount_percent 不在 0 到 100 之间时
+        ValueError: 当最终价格低于 min_amount 时
 
     Example:
         >>> calculate_discount(Decimal("100"), 20)
@@ -184,35 +184,35 @@ def calculate_discount(
     """
 ```
 
-### Naming Conventions
+### 命名约定
 
-- **Variables and functions**: `snake_case`
-- **Classes**: `PascalCase`
-- **Constants**: `UPPER_SNAKE_CASE`
-- **Private attributes/methods**: `_leading_underscore`
-- **Type aliases**: `PascalCase`
-- **Enum values**: `UPPER_SNAKE_CASE`
+- **变量和函数**：`snake_case`
+- **类**：`PascalCase`
+- **常量**：`UPPER_SNAKE_CASE`
+- **私有属性/方法**：`_leading_underscore`
+- **类型别名**：`PascalCase`
+- **枚举值**：`UPPER_SNAKE_CASE`
 
-## 🧪 Testing Strategy
+## 🧪 测试策略
 
-### Test-Driven Development (TDD)
+### 测试驱动开发（TDD）
 
-1. **Write the test first** - Define expected behavior before implementation
-2. **Watch it fail** - Ensure the test actually tests something
-3. **Write minimal code** - Just enough to make the test pass
-4. **Refactor** - Improve code while keeping tests green
-5. **Repeat** - One test at a time
+1. **先写测试** - 在实现之前定义预期行为
+2. **观察失败** - 确保测试确实在测试某些内容
+3. **编写最小代码** - 刚好足以让测试通过
+4. **重构** - 在保持测试通过的同时改进代码
+5. **重复** - 一次一个测试
 
-### Testing Best Practices
+### 测试最佳实践
 
 ```python
-# Always use pytest fixtures for setup
+# 始终使用 pytest fixtures 进行设置
 import pytest
 from datetime import datetime
 
 @pytest.fixture
 def sample_user():
-    """Provide a sample user for testing."""
+    """为测试提供示例用户。"""
     return User(
         id=123,
         name="Test User",
@@ -220,42 +220,42 @@ def sample_user():
         created_at=datetime.now()
     )
 
-# Use descriptive test names
+# 使用描述性的测试名称
 def test_user_can_update_email_when_valid(sample_user):
-    """Test that users can update their email with valid input."""
+    """测试用户可以使用有效输入更新邮箱。"""
     new_email = "newemail@example.com"
     sample_user.update_email(new_email)
     assert sample_user.email == new_email
 
-# Test edge cases and error conditions
+# 测试边界情况和错误条件
 def test_user_update_email_fails_with_invalid_format(sample_user):
-    """Test that invalid email formats are rejected."""
+    """测试无效的邮箱格式会被拒绝。"""
     with pytest.raises(ValidationError) as exc_info:
         sample_user.update_email("not-an-email")
     assert "Invalid email format" in str(exc_info.value)
 ```
 
-### Test Organization
+### 测试组织
 
-- Unit tests: Test individual functions/methods in isolation
-- Integration tests: Test component interactions
-- End-to-end tests: Test complete user workflows
-- Keep test files next to the code they test
-- Use `conftest.py` for shared fixtures
-- Aim for 80%+ code coverage, but focus on critical paths
+- 单元测试：独立测试单个函数/方法
+- 集成测试：测试组件交互
+- 端到端测试：测试完整的用户工作流
+- 保持测试文件与被测代码并列
+- 使用 `conftest.py` 共享 fixtures
+- 目标是 80%+ 的代码覆盖率，但重点关注关键路径
 
-## 🚨 Error Handling
+## 🚨 错误处理
 
-### Exception Best Practices
+### 异常最佳实践
 
 ```python
-# Create custom exceptions for your domain
+# 为你的领域创建自定义异常
 class PaymentError(Exception):
-    """Base exception for payment-related errors."""
+    """支付相关异常的基类。"""
     pass
 
 class InsufficientFundsError(PaymentError):
-    """Raised when account has insufficient funds."""
+    """当账户余额不足时抛出。"""
     def __init__(self, required: Decimal, available: Decimal):
         self.required = required
         self.available = available
@@ -263,7 +263,7 @@ class InsufficientFundsError(PaymentError):
             f"Insufficient funds: required {required}, available {available}"
         )
 
-# Use specific exception handling
+# 使用特定的异常处理
 try:
     process_payment(amount)
 except InsufficientFundsError as e:
@@ -273,12 +273,12 @@ except PaymentError as e:
     logger.error(f"Payment error: {e}")
     return PaymentResult(success=False, reason="payment_error")
 
-# Use context managers for resource management
+# 使用上下文管理器进行资源管理
 from contextlib import contextmanager
 
 @contextmanager
 def database_transaction():
-    """Provide a transactional scope for database operations."""
+    """为数据库操作提供事务范围。"""
     conn = get_connection()
     trans = conn.begin_transaction()
     try:
@@ -291,13 +291,13 @@ def database_transaction():
         conn.close()
 ```
 
-### Logging Strategy
+### 日志策略
 
 ```python
 import logging
 from functools import wraps
 
-# Configure structured logging
+# 配置结构化日志
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -305,7 +305,7 @@ logging.basicConfig(
 
 logger = logging.getLogger(__name__)
 
-# Log function entry/exit for debugging
+# 记录函数进入/退出以便调试
 def log_execution(func):
     @wraps(func)
     def wrapper(*args, **kwargs):
@@ -320,16 +320,16 @@ def log_execution(func):
     return wrapper
 ```
 
-## 🔧 Configuration Management
+## 🔧 配置管理
 
-### Environment Variables and Settings
+### 环境变量和设置
 
 ```python
 from pydantic_settings import BaseSettings
 from functools import lru_cache
 
 class Settings(BaseSettings):
-    """Application settings with validation."""
+    """带有验证的应用设置。"""
     app_name: str = "MyApp"
     debug: bool = False
     database_url: str
@@ -344,16 +344,16 @@ class Settings(BaseSettings):
 
 @lru_cache()
 def get_settings() -> Settings:
-    """Get cached settings instance."""
+    """获取缓存的设置实例。"""
     return Settings()
 
-# Usage
+# 使用
 settings = get_settings()
 ```
 
-## 🏗️ Data Models and Validation
+## 🏗️ 数据模型和验证
 
-### Example Pydantic Models strict with pydantic v2
+### Pydantic 模型示例（严格遵循 pydantic v2）
 
 ```python
 from pydantic import BaseModel, Field, validator, EmailStr
@@ -362,7 +362,7 @@ from typing import Optional, List
 from decimal import Decimal
 
 class ProductBase(BaseModel):
-    """Base product model with common fields."""
+    """包含公共字段的产品基类模型。"""
     name: str = Field(..., min_length=1, max_length=255)
     description: Optional[str] = None
     price: Decimal = Field(..., gt=0, decimal_places=2)
@@ -382,11 +382,11 @@ class ProductBase(BaseModel):
         }
 
 class ProductCreate(ProductBase):
-    """Model for creating new products."""
+    """用于创建新产品的模型。"""
     pass
 
 class ProductUpdate(BaseModel):
-    """Model for updating products - all fields optional."""
+    """用于更新产品的模型 - 所有字段可选。"""
     name: Optional[str] = Field(None, min_length=1, max_length=255)
     description: Optional[str] = None
     price: Optional[Decimal] = Field(None, gt=0, decimal_places=2)
@@ -394,31 +394,31 @@ class ProductUpdate(BaseModel):
     tags: Optional[List[str]] = None
 
 class Product(ProductBase):
-    """Complete product model with database fields."""
+    """包含数据库字段的完整产品模型。"""
     id: int
     created_at: datetime
     updated_at: datetime
     is_active: bool = True
 
     class Config:
-        from_attributes = True  # Enable ORM mode
+        from_attributes = True  # 启用 ORM 模式
 ```
 
-## 🔄 Git Workflow
+## 🔄 Git 工作流
 
-### Branch Strategy
+### 分支策略
 
-- `main` - Production-ready code
-- `develop` - Integration branch for features
-- `feature/*` - New features
-- `fix/*` - Bug fixes
-- `docs/*` - Documentation updates
-- `refactor/*` - Code refactoring
-- `test/*` - Test additions or fixes
+- `main` - 生产就绪代码
+- `develop` - 功能集成分支
+- `feature/*` - 新功能
+- `fix/*` - 错误修复
+- `docs/*` - 文档更新
+- `refactor/*` - 代码重构
+- `test/*` - 测试添加或修复
 
-### Commit Message Format
+### 提交信息格式
 
-Never include claude code, or written by claude code in commit messages
+永远不要在提交信息中包含 claude code 或 written by claude code
 
 ```
 <type>(<scope>): <subject>
@@ -426,12 +426,13 @@ Never include claude code, or written by claude code in commit messages
 <body>
 
 <footer>
-``
-Types: feat, fix, docs, style, refactor, test, chore
-
-Example:
 ```
 
+类型：feat, fix, docs, style, refactor, test, chore
+
+示例：
+
+```
 feat(auth): add two-factor authentication
 
 - Implement TOTP generation and validation
@@ -439,115 +440,115 @@ feat(auth): add two-factor authentication
 - Update user model with 2FA fields
 
 Closes #123
+```
 
-````
+## 🗄️ 数据库命名标准
 
-## 🗄️ Database Naming Standards
+### 实体特定的主键
 
-### Entity-Specific Primary Keys
-All database tables use entity-specific primary keys for clarity and consistency:
+所有数据库表使用实体特定的主键以保持清晰性和一致性：
 
 ```sql
--- ✅ STANDARDIZED: Entity-specific primary keys
+-- ✅ 标准：实体特定的主键
 sessions.session_id UUID PRIMARY KEY
 leads.lead_id UUID PRIMARY KEY
 messages.message_id UUID PRIMARY KEY
 daily_metrics.daily_metric_id UUID PRIMARY KEY
 agencies.agency_id UUID PRIMARY KEY
-````
+```
 
-### Field Naming Conventions
+### 字段命名约定
 
 ```sql
--- Primary keys: {entity}_id
+-- 主键：{entity}_id
 session_id, lead_id, message_id
 
--- Foreign keys: {referenced_entity}_id
+-- 外键：{referenced_entity}_id
 session_id REFERENCES sessions(session_id)
 agency_id REFERENCES agencies(agency_id)
 
--- Timestamps: {action}_at
+-- 时间戳：{action}_at
 created_at, updated_at, started_at, expires_at
 
--- Booleans: is_{state}
+-- 布尔值：is_{state}
 is_connected, is_active, is_qualified
 
--- Counts: {entity}_count
+-- 计数：{entity}_count
 message_count, lead_count, notification_count
 
--- Durations: {property}_{unit}
+-- 持续时间：{property}_{unit}
 duration_seconds, timeout_minutes
 ```
 
-### Repository Pattern Auto-Derivation
+### 仓储模式自动推导
 
-The enhanced BaseRepository automatically derives table names and primary keys:
+增强的 BaseRepository 自动推导表名和主键：
 
 ```python
-# ✅ STANDARDIZED: Convention-based repositories
+# ✅ 标准：基于约定的仓储
 class LeadRepository(BaseRepository[Lead]):
     def __init__(self):
-        super().__init__()  # Auto-derives "leads" and "lead_id"
+        super().__init__()  # 自动推导 "leads" 和 "lead_id"
 
 class SessionRepository(BaseRepository[AvatarSession]):
     def __init__(self):
-        super().__init__()  # Auto-derives "sessions" and "session_id"
+        super().__init__()  # 自动推导 "sessions" 和 "session_id"
 ```
 
-**Benefits**:
+**优点**：
 
-- ✅ Self-documenting schema
-- ✅ Clear foreign key relationships
-- ✅ Eliminates repository method overrides
-- ✅ Consistent with entity naming patterns
+- ✅ 自文档化的架构
+- ✅ 清晰的外键关系
+- ✅ 消除仓储方法重写
+- ✅ 与实体命名模式一致
 
-### Model-Database Alignment
+### 模型-数据库对齐
 
-Models mirror database fields exactly to eliminate field mapping complexity:
+模型完全镜像数据库字段以消除字段映射复杂性：
 
 ```python
-# ✅ STANDARDIZED: Models mirror database exactly
+# ✅ 标准：模型完全镜像数据库
 class Lead(BaseModel):
-    lead_id: UUID = Field(default_factory=uuid4)  # Matches database field
-    session_id: UUID                               # Matches database field
-    agency_id: str                                 # Matches database field
+    lead_id: UUID = Field(default_factory=uuid4)  # 匹配数据库字段
+    session_id: UUID                               # 匹配数据库字段
+    agency_id: str                                 # 匹配数据库字段
     created_at: datetime = Field(default_factory=lambda: datetime.now(UTC))
 
     model_config = ConfigDict(
         use_enum_values=True,
         populate_by_name=True,
-        alias_generator=None  # Use exact field names
+        alias_generator=None  # 使用确切字段名
     )
 ```
 
-### API Route Standards
+### API 路由标准
 
 ```python
-# ✅ STANDARDIZED: RESTful with consistent parameter naming
+# ✅ 标准：RESTful 且参数命名一致
 router = APIRouter(prefix="/api/v1/leads", tags=["leads"])
 
 @router.get("/{lead_id}")           # GET /api/v1/leads/{lead_id}
 @router.put("/{lead_id}")           # PUT /api/v1/leads/{lead_id}
 @router.delete("/{lead_id}")        # DELETE /api/v1/leads/{lead_id}
 
-# Sub-resources
+# 子资源
 @router.get("/{lead_id}/messages")  # GET /api/v1/leads/{lead_id}/messages
 @router.get("/agency/{agency_id}")  # GET /api/v1/leads/agency/{agency_id}
 ```
 
-For complete naming standards, see [NAMING_CONVENTIONS.md](./NAMING_CONVENTIONS.md).
+完整的命名标准请参见 [NAMING_CONVENTIONS.md](./NAMING_CONVENTIONS.md)。
 
-## 📝 Documentation Standards
+## 📝 文档标准
 
-### Code Documentation
+### 代码文档
 
-- Every module should have a docstring explaining its purpose
-- Public functions must have complete docstrings
-- Complex logic should have inline comments with `# Reason:` prefix
-- Keep README.md updated with setup instructions and examples
-- Maintain CHANGELOG.md for version history
+- 每个模块都应有解释其用途的 docstring
+- 公共函数必须有完整的 docstring
+- 复杂逻辑应带有 `# Reason:` 前缀的内联注释
+- 保持 README.md 更新，包含设置说明和示例
+- 维护 CHANGELOG.md 记录版本历史
 
-### API Documentation
+### API 文档
 
 ```python
 from fastapi import APIRouter, HTTPException, status
@@ -567,27 +568,27 @@ async def list_products(
     category: Optional[str] = None
 ) -> List[Product]:
     """
-    Retrieve products with optional filtering.
+    检索产品，支持可选过滤。
 
-    - **skip**: Number of products to skip (for pagination)
-    - **limit**: Maximum number of products to return
-    - **category**: Filter by product category
+    - **skip**：跳过的产品数量（用于分页）
+    - **limit**：返回的最大产品数量
+    - **category**：按产品类别过滤
     """
-    # Implementation here
+    # 实现代码
 ```
 
-## 🚀 Performance Considerations
+## 🚀 性能考虑
 
-### Optimization Guidelines
+### 优化指南
 
-- Profile before optimizing - use `cProfile` or `py-spy`
-- Use `lru_cache` for expensive computations
-- Prefer generators for large datasets
-- Use `asyncio` for I/O-bound operations
-- Consider `multiprocessing` for CPU-bound tasks
-- Cache database queries appropriately
+- 优化前先分析 - 使用 `cProfile` 或 `py-spy`
+- 对昂贵计算使用 `lru_cache`
+- 对大型数据集优先使用生成器
+- 对 I/O 密集型操作使用 `asyncio`
+- 对 CPU 密集型任务考虑 `multiprocessing`
+- 适当地缓存数据库查询
 
-### Example Optimization
+### 优化示例
 
 ```python
 from functools import lru_cache
@@ -596,32 +597,32 @@ from typing import AsyncIterator
 
 @lru_cache(maxsize=1000)
 def expensive_calculation(n: int) -> int:
-    """Cache results of expensive calculations."""
-    # Complex computation here
+    """缓存昂贵计算的结果。"""
+    # 复杂计算代码
     return result
 
 async def process_large_dataset() -> AsyncIterator[dict]:
-    """Process large dataset without loading all into memory."""
+    """处理大型数据集而不将所有内容加载到内存中。"""
     async with aiofiles.open('large_file.json', mode='r') as f:
         async for line in f:
             data = json.loads(line)
-            # Process and yield each item
+            # 处理并生成每个项目
             yield process_item(data)
 ```
 
-## 🛡️ Security Best Practices
+## 🛡️ 安全最佳实践
 
-### Security Guidelines
+### 安全指南
 
-- Never commit secrets - use environment variables
-- Validate all user input with Pydantic
-- Use parameterized queries for database operations
-- Implement rate limiting for APIs
-- Keep dependencies updated with `uv`
-- Use HTTPS for all external communications
-- Implement proper authentication and authorization
+- 永远不要提交密钥 - 使用环境变量
+- 使用 Pydantic 验证所有用户输入
+- 对数据库操作使用参数化查询
+- 为 API 实现速率限制
+- 使用 `uv` 保持依赖更新
+- 对所有外部通信使用 HTTPS
+- 实现适当的身份验证和授权
 
-### Example Security Implementation
+### 安全实现示例
 
 ```python
 from passlib.context import CryptContext
@@ -630,50 +631,50 @@ import secrets
 pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
 
 def hash_password(password: str) -> str:
-    """Hash password using bcrypt."""
+    """使用 bcrypt 哈希密码。"""
     return pwd_context.hash(password)
 
 def verify_password(plain_password: str, hashed_password: str) -> bool:
-    """Verify a password against its hash."""
+    """验证密码与其哈希值。"""
     return pwd_context.verify(plain_password, hashed_password)
 
 def generate_secure_token(length: int = 32) -> str:
-    """Generate a cryptographically secure random token."""
+    """生成加密安全的随机令牌。"""
     return secrets.token_urlsafe(length)
 ```
 
-## 🔍 Debugging Tools
+## 🔍 调试工具
 
-### Debugging Commands
+### 调试命令
 
 ```bash
-# Interactive debugging with ipdb
+# 使用 ipdb 进行交互式调试
 uv add --dev ipdb
-# Add breakpoint: import ipdb; ipdb.set_trace()
+# 添加断点：import ipdb; ipdb.set_trace()
 
-# Memory profiling
+# 内存分析
 uv add --dev memory-profiler
 uv run python -m memory_profiler script.py
 
-# Line profiling
+# 行级分析
 uv add --dev line-profiler
-# Add @profile decorator to functions
+# 在函数上添加 @profile 装饰器
 
-# Debug with rich traceback
+# 使用丰富的回溯进行调试
 uv add --dev rich
-# In code: from rich.traceback import install; install()
+# 在代码中：from rich.traceback import install; install()
 ```
 
-## 📊 Monitoring and Observability
+## 📊 监控和可观测性
 
-### Structured Logging
+### 结构化日志
 
 ```python
 import structlog
 
 logger = structlog.get_logger()
 
-# Log with context
+# 带上下文记录日志
 logger.info(
     "payment_processed",
     user_id=user.id,
@@ -683,51 +684,51 @@ logger.info(
 )
 ```
 
-## 📚 Useful Resources
+## 📚 有用资源
 
-### Essential Tools
+### 必备工具
 
-- UV Documentation: https://github.com/astral-sh/uv
-- Ruff: https://github.com/astral-sh/ruff
-- Pytest: https://docs.pytest.org/
-- Pydantic: https://docs.pydantic.dev/
-- FastAPI: https://fastapi.tiangolo.com/
+- UV 文档：https://github.com/astral-sh/uv
+- Ruff：https://github.com/astral-sh/ruff
+- Pytest：https://docs.pytest.org/
+- Pydantic：https://docs.pydantic.dev/
+- FastAPI：https://fastapi.tiangolo.com/
 
-### Python Best Practices
+### Python 最佳实践
 
-- PEP 8: https://pep8.org/
-- PEP 484 (Type Hints): https://www.python.org/dev/peps/pep-0484/
-- The Hitchhiker's Guide to Python: https://docs.python-guide.org/
+- PEP 8：https://pep8.org/
+- PEP 484（类型提示）：https://www.python.org/dev/peps/pep-0484/
+- Python 指南：https://docs.python-guide.org/
 
-## ⚠️ Important Notes
+## ⚠️ 重要说明
 
-- **NEVER ASSUME OR GUESS** - When in doubt, ask for clarification
-- **Always verify file paths and module names** before use
-- **Keep CLAUDE.md updated** when adding new patterns or dependencies
-- **Test your code** - No feature is complete without tests
-- **Document your decisions** - Future developers (including yourself) will thank you
+- **永远不要假设或猜测** - 有疑问时寻求澄清
+- **使用前始终验证文件路径和模块名**
+- **添加新模式或依赖时更新 CLAUDE.md**
+- **测试你的代码** - 没有测试的功能是不完整的
+- **记录你的决策** - 未来的开发者（包括你自己）会感谢你
 
-## 🔍 Search Command Requirements
+## 🔍 搜索命令要求
 
-**CRITICAL**: Always use `rg` (ripgrep) instead of traditional `grep` and `find` commands:
+**关键**：始终使用 `rg`（ripgrep）而不是传统的 `grep` 和 `find` 命令：
 
 ```bash
-# ❌ Don't use grep
+# ❌ 不要使用 grep
 grep -r "pattern" .
 
-# ✅ Use rg instead
+# ✅ 使用 rg 代替
 rg "pattern"
 
-# ❌ Don't use find with name
+# ❌ 不要使用 find 搭配 name
 find . -name "*.py"
 
-# ✅ Use rg with file filtering
+# ✅ 使用 rg 进行文件过滤
 rg --files | rg "\.py$"
-# or
+# 或者
 rg --files -g "*.py"
 ```
 
-**Enforcement Rules:**
+**执行规则：**
 
 ```
 (
@@ -740,20 +741,20 @@ rg --files -g "*.py"
 ),
 ```
 
-## 🚀 GitHub Flow Workflow Summary
+## 🚀 GitHub Flow 工作流摘要
 
-main (protected) ←── PR ←── feature/your-feature
+main (受保护) ←── PR ←── feature/your-feature
 ↓ ↑
-deploy development
+部署 开发
 
-### Daily Workflow:
+### 日常工作流：
 
 1. git checkout main && git pull origin main
 2. git checkout -b feature/new-feature
-3. Make changes + tests
+3. 进行更改 + 编写测试
 4. git push origin feature/new-feature
-5. Create PR → Review → Merge to main
+5. 创建 PR → 审核 → 合并到 main
 
 ---
 
-_This document is a living guide. Update it as the project evolves and new patterns emerge._
+_本文档是活的指南。随着项目的演进和新模式的出现，请更新它。_

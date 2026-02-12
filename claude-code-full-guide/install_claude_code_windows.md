@@ -1,33 +1,33 @@
-## Installing Claude Code on Windows (with WSL)
+## 在 Windows 上安装 Claude Code（通过 WSL）
 
-Claude Code only supports Linux and MacOS by default. To use Claude Code with Windows, you can use WSL.
+Claude Code 默认只支持 Linux 和 MacOS。要在 Windows 上使用 Claude Code，可以使用 WSL。
 
-1. Go to the Microsoft Store
+1. 前往 Microsoft Store
 
-2. Search for Ubuntu WSL and install
+2. 搜索 Ubuntu WSL 并安装
 
-3. Open WSL in a terminal
+3. 在终端中打开 WSL
 
-4. Run the following commands (this follows best security practices):
+4. 运行以下命令（这遵循最佳安全实践）：
 
 ```bash
-# First, save a list of your existing global packages for later migration
+# 首先，保存现有的全局包列表以便稍后迁移
 npm list -g --depth=0 > ~/npm-global-packages.txt
 
-# Create a directory for your global packages
+# 为全局包创建一个目录
 mkdir -p ~/.npm-global
 
-# Configure npm to use the new directory path
+# 配置 npm 使用新的目录路径
 npm config set prefix ~/.npm-global
 
-# Note: Replace ~/.bashrc with ~/.zshrc, ~/.profile, or other appropriate file for your shell
+# 注意：将 ~/.bashrc 替换为 ~/.zshrc、~/.profile 或其他适合你 shell 的文件
 echo 'export PATH=~/.npm-global/bin:$PATH' >> ~/.bashrc
 
-# Apply the new PATH setting
+# 应用新的 PATH 设置
 source ~/.bashrc
 
-# Now reinstall Claude Code in the new location
+# 现在在新位置重新安装 Claude Code
 npm install -g @anthropic-ai/claude-code
 ```
 
-5. Now within your IDEs you can open a terminal with Ctrl + J (also use this hotkey to toggle it off) and you can click on the down arrow next to the plus to open an Ubuntu (WSL) terminal where you can run the "claude" command to start Claude Code.
+5. 现在在你的 IDE 中，你可以使用 Ctrl + J 打开终端（也可以使用这个快捷键关闭），点击加号旁边的向下箭头打开 Ubuntu (WSL) 终端，在那里你可以运行 "claude" 命令来启动 Claude Code。
